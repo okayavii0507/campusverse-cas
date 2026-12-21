@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a5c"><meta name="author" content="Aviral Abhyuday">
+<title>CampusVerse CAS | Academic Resource Portal</title>
+<meta name="description" content="Syllabus, subject-wise notes, previous year papers, question banks and important tips for students of the Centre for Advanced Studies, Lucknow.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a5c;--navy2:#0a1f47;--blue:#1f4aa8;--gold:#d99a1b;--ink:#1c2533;--muted:#5d6b80;--line:#d8dfeb;--soft:#f2f5fa;--white:#fff;--serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--sans)}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+/* utility bar + header */
+.util{background:var(--navy2);color:#c9d4ea;font-size:13px}.util .wrap{display:flex;justify-content:space-between;align-items:center;height:34px}.util a{color:#e6ecf8;margin-left:20px}
+.masthead{background:#fff;border-bottom:1px solid var(--line)}.masthead .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.crest{width:54px;height:54px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 24px var(--serif);border-bottom:4px solid var(--gold);flex:0 0 54px}
+.title b{display:block;font:700 26px/1.1 var(--serif);color:var(--navy)}.title span{font-size:13px;color:var(--muted);letter-spacing:.4px}
+.menu{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:3px;font-weight:600;color:var(--navy)}
+nav.main{background:var(--navy)}nav.main .wrap{display:flex}nav.main a{color:#fff;padding:13px 20px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;text-decoration:none}nav.main a:hover{background:#17397a}nav.main a.on{border-bottom-color:var(--gold);background:#17397a}
+/* hero */
+.hero{background:linear-gradient(120deg,var(--navy2),var(--navy) 60%,#1c3f86);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#ffffff07 0 2px,transparent 2px 22px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:54px;padding-bottom:54px}
+.hero small{letter-spacing:2px;text-transform:uppercase;color:#f0c568;font-weight:700;font-size:12px}
+.hero h1{font:700 clamp(30px,4.2vw,46px)/1.15 var(--serif);margin:12px 0 14px}.hero p{color:#cfd9ee;max-width:560px;margin:0;font-size:17px}
+.finder{background:#fff;color:var(--ink);padding:22px;border-top:4px solid var(--gold);box-shadow:0 10px 30px #0004}.finder h2{font:700 19px var(--serif);margin:0 0 12px;color:var(--navy)}
+.finder label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:10px 0 4px}.finder select,.finder input{width:100%;padding:10px 11px;border:1px solid #b8c3d8;border-radius:3px;background:#fff;color:var(--ink)}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;padding:11px 20px;font-weight:700;border-radius:3px;text-decoration:none}.btn:hover{background:var(--blue);text-decoration:none}.finder .btn{width:100%;margin-top:14px}
+/* sections */
+section.block{padding:46px 0}section.block.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:2px solid var(--navy);padding-bottom:8px;margin-bottom:22px}.sh h2{font:700 26px var(--serif);color:var(--navy);margin:0}.sh a{font-size:14px;font-weight:600}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.qtile{display:block;border:1px solid var(--line);border-left:4px solid var(--gold);padding:18px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}.qtile:hover{box-shadow:0 6px 18px #0f2a5c18;text-decoration:none;border-left-color:var(--navy)}.qtile b{display:block;font:700 18px var(--serif);color:var(--navy);margin-bottom:4px}.qtile span{font-size:14px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.list{list-style:none;margin:0;padding:0}.list li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline}.list time{flex:0 0 92px;font-size:13px;color:var(--muted);font-weight:600}.list a,.list .lt{font-weight:600;color:var(--ink)}.list small{display:block;color:var(--muted);font-weight:400}
+.empty{padding:26px;text-align:center;color:var(--muted);background:var(--soft);border:1px dashed #b8c3d8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff}.stats div{padding:18px 22px;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats b{font:700 30px var(--serif);color:var(--navy);display:block}.stats span{font-size:14px;color:var(--muted)}
+/* inner pages */
+.pagehead{background:var(--soft);border-bottom:1px solid var(--line);padding:26px 0}.crumbs{font-size:13px;color:var(--muted);margin-bottom:6px}.pagehead h1{font:700 32px var(--serif);color:var(--navy);margin:0}.pagehead p{margin:6px 0 0;color:var(--muted);max-width:720px}
+.lib{display:grid;grid-template-columns:250px 1fr;gap:30px;padding:30px 24px 60px}
+.filters{border:1px solid var(--line);padding:18px;align-self:start;background:#fff}.filters h3{font:700 17px var(--serif);color:var(--navy);margin:0 0 4px}.filters label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px}.filters select,.filters input{width:100%;padding:9px 10px;border:1px solid #b8c3d8;border-radius:3px;background:#fff}.filters button.reset{margin-top:14px;background:none;border:0;color:var(--blue);font-weight:600;padding:0}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:20px}.tabs button{background:none;border:0;padding:10px 15px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs button.on{color:var(--navy);border-bottom-color:var(--gold)}
+.sem{font:700 14px var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}.sem:first-child{margin-top:0}
+.scard{display:flex;align-items:center;gap:16px;border:1px solid var(--line);padding:14px 16px;margin-bottom:10px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}.scard:hover{border-color:var(--navy);box-shadow:0 4px 14px #0f2a5c14;text-decoration:none}.scard .code{flex:0 0 86px;font-weight:700;color:var(--blue);font-size:14px}.scard b{font:600 17px var(--serif);color:var(--navy);display:block}.scard small{color:var(--muted);font-size:14px}.scard .go{margin-left:auto;color:var(--blue);font-weight:600;font-size:14px;white-space:nowrap}
+.tag{display:inline-block;background:#fdf3dc;color:#7a5400;font-size:12px;font-weight:700;padding:1px 8px;border-radius:2px;margin-left:6px}
+.rgroup{margin-bottom:26px}.rgroup>h3{font:700 20px var(--serif);color:var(--navy);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}.rgroup>h3 small{font:400 14px var(--sans);color:var(--muted);margin-left:8px}
+.rrow{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #e9edf4}.ext{flex:0 0 46px;height:38px;background:#e8eefb;color:var(--navy);font-weight:700;font-size:12px;display:grid;place-items:center;border-radius:2px}.rrow b{display:block;font-weight:600}.rrow small{color:var(--muted);font-size:14px}.racts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.open{border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;padding:7px 14px;border-radius:3px;white-space:nowrap}.open:hover{background:var(--navy);color:#fff}
+details.tip{border:1px solid var(--line);border-left:4px solid var(--gold);background:#fff;margin-bottom:10px}details.tip summary{padding:13px 16px;font-weight:600;cursor:pointer;color:var(--navy)}details.tip summary small{color:var(--muted);font-weight:400;margin-left:8px}details.tip .tb{padding:2px 16px 16px;white-space:pre-line}details.tip .open{margin:10px 0 0;display:inline-block}
+.notice{border:1px solid var(--line);padding:16px 18px;margin-bottom:14px}.notice h3{font:700 19px var(--serif);color:var(--navy);margin:0 0 4px}.notice time{font-size:13px;color:var(--muted)}.notice p{white-space:pre-line;margin:8px 0}.notice img{max-width:100%;max-height:340px;display:block;margin:10px 0;border:1px solid var(--line)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.pills button{border:1px solid #b8c3d8;background:#fff;border-radius:20px;padding:6px 15px;font-weight:600;color:var(--muted)}.pills button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.warn{background:#fff7e0;border:1px solid #ecd28a;padding:12px 16px;margin:20px 0;color:#6a4b00}
+.open.solid{background:var(--navy);color:#fff}.open.solid:hover{background:var(--blue)}.open:disabled{opacity:.6;cursor:wait}
+.att{border:1px solid var(--line);background:var(--soft);padding:12px 14px;margin:10px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.att .ext{background:#fde8e6;color:#b42318}.att b{font-weight:600}.att .racts{margin-left:auto}
+.att.pdfprev{display:block}.pdfframe{width:100%;height:560px;border:1px solid var(--line);margin-top:10px;background:#fff}
+.mp{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);border-radius:4px;padding:8px 10px 8px 8px;box-shadow:0 6px 20px #0006;width:min(340px,calc(100vw - 32px))}
+.mp .cover{width:54px;height:54px;flex:0 0 54px;object-fit:cover;border-radius:3px;background:#17397a;display:block}
+.mp .mi{min-width:0;flex:1}.mp .mt{font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp .ma{font-size:12px;color:#c9d4ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp .mn{font-size:11px;color:#f0c568;margin-top:1px}
+.mp .ctl{display:flex;align-items:center;gap:2px}.mp button{background:none;border:0;color:#fff;font-size:17px;line-height:1;padding:6px 7px;border-radius:3px}.mp button:hover{background:#ffffff22}.mp button.pp{font-size:20px;background:var(--gold);color:#1c1500;width:36px;height:36px;border-radius:50%;padding:0}.mp button.pp:hover{background:#f0b63a}
+.mp.min{width:auto;padding:6px}.mp.min .mi,.mp.min .ctl button:not(.pp):not(.mm){display:none}.mp.min .cover{width:40px;height:40px;flex-basis:40px}.mp.min .pp{width:34px;height:34px}
+.mp .mm{font-size:14px;opacity:.8}
+@media(max-width:700px){.mp{left:10px;bottom:10px}}
+footer{background:var(--navy2);color:#b9c6e0;padding:36px 0 22px;margin-top:0;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}footer b{color:#fff;font:700 18px var(--serif);display:block;margin-bottom:6px}footer a{color:#dbe5fa;display:block;margin:4px 0}footer .fine{width:100%;border-top:1px solid #ffffff22;padding-top:14px;font-size:13px;color:#93a3c4}
+.credit{display:inline-block!important;margin:6px 0 0!important;color:#dbe5fa!important;text-decoration:none;border-bottom:1px dashed #f0c568;padding-bottom:1px}.credit b{display:inline!important;font:700 14px var(--sans)!important;color:#f0c568!important;margin:0!important}.credit:hover{border-bottom-style:solid;text-decoration:none}.credit:hover b{color:#fff!important}
+.about{max-width:780px}.about h2{font:700 24px var(--serif);color:var(--navy);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold);display:inline-block}.about h2:first-child{margin-top:0}.about p{font-size:17px;line-height:1.75;margin:0 0 14px}
+.about .pull{border-left:4px solid var(--gold);background:var(--soft);padding:14px 18px;font:600 19px/1.55 var(--serif);color:var(--navy);margin:22px 0}
+.abt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 4px;max-width:1000px}.abt div{border:1px solid var(--line);border-top:3px solid var(--gold);padding:14px 16px;background:#fff}.abt b{display:block;font:700 17px var(--serif);color:var(--navy);margin-bottom:3px}.abt span{font-size:14px;color:var(--muted)}
+.sign{margin-top:26px;font:600 18px var(--serif);color:var(--navy)}.sign small{display:block;font:400 14px var(--sans);color:var(--muted)}
+@media(max-width:900px){.abt{grid-template-columns:1fr}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:36px}.quick{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}.lib{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:700px){.wrap{padding:0 16px}.util span:first-child{display:none}.util .wrap{justify-content:flex-end}.menu{display:block}nav.main{display:none}nav.main.open{display:block}nav.main .wrap{flex-direction:column;padding:0}.title b{font-size:21px}.title span{display:none}.crest{width:44px;height:44px;flex-basis:44px;font-size:20px}.quick{grid-template-columns:1fr}.scard{flex-wrap:wrap}.scard .code{flex-basis:100%}.rrow{flex-wrap:wrap}.racts{margin-left:60px}.list li{flex-direction:column;gap:2px}.lib{padding:20px 16px 40px}}
+</style></head>
+<body>
+<div class="util"><div class="wrap"><span>Centre for Advanced Studies, Lucknow</span><span><a href="#about">About us</a><a href="#notices">Notices</a><a href="admin.html">Admin</a></span></div></div>
+<div class="masthead"><div class="wrap"><div class="crest" aria-hidden="true">CV</div><div class="title"><b>CampusVerse CAS</b><span>ACADEMIC RESOURCE PORTAL · SYLLABUS · NOTES · PAPERS</span></div><button class="menu" id="menuBtn" aria-label="Menu">☰ Menu</button></div></div>
+<nav class="main" id="mainNav"><div class="wrap"><a href="#home" data-p="home">Home</a><a href="#syllabus" data-p="syllabus">Syllabus</a><a href="#library" data-p="library">Library</a><a href="#tips" data-p="tips">Important tips</a><a href="#notices" data-p="notices">Notices</a></div></nav>
+<main id="app"></main>
+<footer><div class="wrap"><div><b>CampusVerse CAS</b>Study material for the students of the Centre for Advanced Studies, Lucknow.<br>Free to read and download. No account needed.</div><div><b>Explore</b><a href="#syllabus">Syllabus</a><a href="#library">Subject-wise library</a><a href="#tips">Important tips</a><a href="#notices">Notices</a><a href="#about">About us</a></div><div class="fine">© 2026 CampusVerse CAS · A student-run platform. Material is uploaded by the site administrators.<br><a href="#about" class="credit">Created by <b>Aviral Abhyuday and team</b></a></div></div></footer>
+
+<script type="module">
+import { supabase, isConfigured, configMessage, escapeHtml as esc } from './src/supabase-client.js';
+import { STORAGE_BUCKET } from './src/supabase-config.js';
+const $=id=>document.getElementById(id);
+const SHORT={'CSE':'CSE','CSE-AIML':'CSE (AI & ML)','MME':'Mechanical & Mechatronics','EE-VLSI':'Electronics, VLSI & Technology'};
+const TYPE={notes:'Notes',pyq:'Previous year papers',question_bank:'Question banks',practice_sheet:'Practice sheets',random_exercise:'Random exercises',lecture:'Lectures',syllabus:'Syllabus',tips:'Important tips'};
+const ONE={notes:'Notes',pyq:'Previous year paper',question_bank:'Question bank',practice_sheet:'Practice sheet',random_exercise:'Random exercise',lecture:'Lecture',syllabus:'Syllabus',tips:'Tip'};
+const STUDY=['notes','pyq','question_bank','practice_sheet','random_exercise','lecture'];
+const S={noticeError:'',bgm:null,branches:[],subjects:[],res:[],notices:[],error:'',lib:{type:'',branch:'',year:'',sem:'',q:''},syl:{branch:'',year:''},tipBranch:''};
+const fmt=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
+const subj=id=>S.subjects.find(x=>x.id===id);
+const bname=id=>{const b=S.branches.find(x=>x.id===id);return b?(SHORT[b.code]||b.name):''};
+const yearOf=r=>r.year_of_study??subj(r.subject_id)?.year_of_study??null;
+const semOf=r=>r.semester??subj(r.subject_id)?.semester??null;
+const opts=(arr,sel,all)=>`<option value="">${all}</option>`+arr.map(([v,l])=>`<option value="${esc(String(v))}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`).join('');
+const branchOpts=sel=>S.branches.map(b=>[b.id,SHORT[b.code]||b.name]);
+const YEARS=[[1,'1st year'],[2,'2nd year'],[3,'3rd year'],[4,'4th year']];
+const SEMS=[1,2,3,4,5,6,7,8].map(n=>[n,'Semester '+n]);
+
+/* ---------- data ---------- */
+async function loadNotices(){
+ S.noticeError='';
+ try{
+  let r=await supabase.from('announcements').select('id,title,body,category,attachment_url,published_at,created_at,expires_at,audience').eq('status','published').limit(100);
+  if(r.error)r=await supabase.from('announcements').select('*').eq('status','published').limit(100); // safer retry
+  if(r.error){S.noticeError=r.error.message||String(r.error);return []}
+  const now=Date.now();
+  return (r.data||[])
+   .filter(a=>(!a.audience||a.audience==='Everyone')&&(!a.expires_at||new Date(a.expires_at).getTime()>now))
+   .sort((x,y)=>new Date(y.published_at||y.created_at||0)-new Date(x.published_at||x.created_at||0));
+ }catch(e){S.noticeError=e.message||String(e);return []}
+}
+async function load(){
+ if(!isConfigured){S.error=configMessage();return;}
+ try{
+  const [b,s,r,m]=await Promise.all([
+   supabase.from('branches').select('id,code,name').order('name'),
+   supabase.from('subjects').select('id,branch_id,year_of_study,semester,code,name,branches(id,code,name)').order('name'),
+   supabase.from('resources').select('id,title,resource_type,storage_path,external_url,description,year_of_study,semester,created_at,branch_id,subject_id,branches(id,code,name)').eq('status','published').order('created_at',{ascending:false}),
+   supabase.from('site_settings').select('value').eq('key','bgm').maybeSingle()
+  ]);
+  S.bgm=m?.data?.value||null;
+  if(s.error)throw s.error;if(r.error)throw r.error;
+  S.subjects=s.data||[];S.res=r.data||[];
+  const map=new Map();(b.data||[]).forEach(x=>map.set(x.id,x));S.subjects.forEach(x=>x.branches&&map.set(x.branches.id,x.branches));S.res.forEach(x=>x.branches&&map.set(x.branches.id,x.branches));
+  S.branches=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
+  S.notices=await loadNotices();
+ }catch(e){S.error='Could not load the library: '+(e.message||e);}
+}
+
+/* ---------- file opening ---------- */
+const fileExt=r=>((r.storage_path||'').split('.').pop()||'').toLowerCase();
+const viewable=r=>['pdf','jpg','jpeg','png','webp'].includes(fileExt(r));
+function dlName(r){const base=(r.title||'download').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,90)||'download';const e=fileExt(r);return e?`${base}.${e}`:base}
+async function fileUrl(r,download){
+ let firstErr=null;
+ // 1) Signed link straight from storage (no Edge Function needed).
+ try{
+  const {data,error}=await supabase.storage.from(STORAGE_BUCKET).createSignedUrl(r.storage_path,600,download?{download:dlName(r)}:undefined);
+  if(!error&&data?.signedUrl)return data.signedUrl;
+  firstErr=error;
+ }catch(e){firstErr=e}
+ // 2) Fallback: the old Edge Function, if it happens to be working.
+ try{
+  const {data,error}=await supabase.functions.invoke('resource-download',{body:{resource_id:r.id}});
+  if(error)throw error;
+  const u=data?.signed_url||data?.url;
+  if(u)return download?u+(u.includes('?')?'&':'?')+'download='+encodeURIComponent(dlName(r)):u;
+ }catch(e){}
+ throw new Error((firstErr&&firstErr.message)||'The file is not available right now.');
+}
+async function openResource(id,mode){
+ const r=S.res.find(x=>x.id===id);if(!r)return;
+ if(r.external_url){window.open(r.external_url,'_blank','noopener');return;}
+ if(!r.storage_path){alert('No file is attached to this item.');return;}
+ const download=mode==='download';
+ // open the tab immediately (inside the click) so pop-up blockers allow it
+ const w=download?null:window.open('','_blank');
+ try{
+  const u=await fileUrl(r,download);
+  if(download){const a=document.createElement('a');a.href=u;a.download=dlName(r);a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+  else if(w){w.opener=null;w.location.href=u}
+  else location.href=u;
+ }catch(e){if(w)w.close();alert('Could not open the file. '+(e.message||e)+'\n\nIf this keeps happening, tell the administrator to run migration 010 in Supabase.');}
+}
+const ext=r=>r.external_url?'LINK':((r.storage_path||'').split('.').pop().toUpperCase().slice(0,4)||'FILE');
+function rrow(r,withSubject=true){
+ const sub=subj(r.subject_id);const meta=[ONE[r.resource_type],withSubject&&sub?sub.name:'',r.description].filter(Boolean).join(' · ');
+ return `<div class="rrow"><span class="ext">${esc(ext(r))}</span><div><b>${esc(r.title)}</b><small>${esc(meta)}</small></div><div class="racts">${r.external_url?`<button class="open solid" data-open="${r.id}">Open link</button>`:`${viewable(r)?`<button class="open" data-open="${r.id}">View</button>`:''}<button class="open solid" data-dl="${r.id}">Download</button>`}</div></div>`;
+}
+function tipCard(r){
+ const sub=subj(r.subject_id);
+ return `<details class="tip"><summary>${esc(r.title)}<small>${esc([sub?sub.name:'General',bname(r.branch_id)].filter(Boolean).join(' · '))}</small></summary><div class="tb">${esc(r.description||'')}${r.storage_path||r.external_url?`<br><button class="open" data-open="${r.id}">Open attachment</button>`:''}</div></details>`;
+}
+const banner=()=>S.error?`<div class="wrap"><div class="warn">${esc(S.error)}</div></div>`:'';
+
+/* ---------- pages ---------- */
+function home(){
+ const files=S.res.filter(r=>r.resource_type!=='tips');
+ const latest=files.slice(0,7);
+ const yb=y=>`data-go="library" data-year="${y}"`;
+ return `<section class="hero"><div class="wrap"><div><small>Centre for Advanced Studies · Lucknow</small><h1>Everything you need to study, in one place.</h1><p>Syllabus, subject-wise notes, previous year papers, question banks and exam tips, organised by branch, year and semester. Free for every student.</p></div>
+ <form class="finder" id="finder"><h2>Find study material</h2><label>Branch</label><select id="fBranch">${opts(branchOpts(),'','All branches')}</select><label>Year</label><select id="fYear">${opts(YEARS,'','All years')}</select><label>Subject or keyword</label><input id="fQ" placeholder="e.g. Thermodynamics, BAS 101"><button class="btn" type="submit">Search the library</button></form></div></section>
+ ${banner()}
+ <section class="block"><div class="wrap"><div class="stats"><div><b>${S.subjects.length}</b><span>Subjects</span></div><div><b>${files.length}</b><span>Notes, papers &amp; files</span></div><div><b>${S.res.filter(r=>r.resource_type==='syllabus').length}</b><span>Syllabus documents</span></div><div><b>${S.res.filter(r=>r.resource_type==='tips').length}</b><span>Important tips</span></div></div></div></section>
+ <section class="block" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Quick access</h2></div><div class="quick">
+  <a class="qtile" href="#syllabus"><b>Syllabus</b><span>First and second year, branch-wise.</span></a>
+  <a class="qtile" data-go="library" data-type="notes"><b>Notes</b><span>Subject-wise study notes.</span></a>
+  <a class="qtile" data-go="library" data-type="pyq"><b>Previous year papers</b><span>Know the exam pattern.</span></a>
+  <a class="qtile" data-go="library" data-type="question_bank"><b>Question banks</b><span>Practice before the exam.</span></a></div></div></section>
+ <section class="block alt"><div class="wrap"><div class="sh"><h2>Browse by branch</h2></div><div class="quick">${S.branches.map(b=>`<a class="qtile" data-go="library" data-branch="${b.id}"><b>${esc(SHORT[b.code]||b.name)}</b><span>${esc(b.name)}</span></a>`).join('')||'<div class="empty" style="grid-column:1/-1">Branches will appear here.</div>'}</div>
+  <div class="sh" style="margin-top:34px"><h2>Browse by year</h2></div><div class="quick"><a class="qtile" ${yb(1)}><b>First year</b><span>Semesters 1 and 2</span></a><a class="qtile" ${yb(2)}><b>Second year</b><span>Semesters 3 and 4</span></a><a class="qtile" ${yb(3)}><b>Third year</b><span>Semesters 5 and 6</span></a><a class="qtile" ${yb(4)}><b>Fourth year</b><span>Semesters 7 and 8</span></a></div></div></section>
+ <section class="block"><div class="wrap grid2"><div><div class="sh"><h2>Recently added</h2><a href="#library">Library →</a></div>${latest.length?`<ul class="list">${latest.map(r=>`<li><time>${fmt(r.created_at)}</time><div><a href="#" data-open="${r.id}">${esc(r.title)}</a><small>${esc([ONE[r.resource_type],subj(r.subject_id)?.name].filter(Boolean).join(' · '))}</small></div></li>`).join('')}</ul>`:'<div class="empty">New uploads will appear here.</div>'}</div>
+ <div><div class="sh"><h2>Notices</h2><a href="#notices">All notices →</a></div>${S.notices.length?`<ul class="list">${S.notices.slice(0,5).map(n=>`<li><time>${fmt(n.published_at)}</time><div><a href="#notices">${esc(n.title)}</a><small>${esc(n.category)}</small></div></li>`).join('')}</ul>`:'<div class="empty">No notices right now.</div>'}</div></div></section>`;
+}
+function head(title,desc,crumb){return `<div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> › ${esc(crumb||title)}</div><h1>${esc(title)}</h1>${desc?`<p>${esc(desc)}</p>`:''}</div></div>${banner()}`}
+
+function about(){
+ return head('About us','The story behind CampusVerse CAS.')+`<div class="wrap" style="padding:30px 24px 60px"><div class="about">
+ <h2>Why we built this</h2>
+ <p>We were the <b>first batch of our college</b>. When we walked in, everything was new — and there were no seniors to ask. Our syllabus and curriculum were also very different from those of other colleges, so there was no ready-made guidance to follow.</p>
+ <p>So we learned, we stumbled, and we learned again.</p>
+ <div class="pull">Not everything can be taken care of by the college. Some things have to be done by us — things that start a trend and stay even after we leave.</div>
+ <p>Every college has an alumni base and a website. We thought: why not build something ourselves, as students? It began as one idea. We shared it with our friends, and together we decided to make it real. That idea is <b>CampusVerse CAS</b>.</p>
+ <h2>How it can help you</h2>
+ <p>Whatever we had to figure out the hard way, we want you to find in one place.</p>
+ <div class="abt"><div><b>Syllabus</b><span>Branch-wise and year-wise, so you know exactly what is taught.</span></div><div><b>Notes</b><span>Subject-wise study notes for every semester.</span></div><div><b>Previous year papers</b><span>Understand the exam pattern before you sit the exam.</span></div><div><b>Question banks</b><span>Practice sheets and questions to prepare with.</span></div><div><b>Important tips</b><span>Short guides on how to study and prepare for each subject.</span></div><div><b>Notices</b><span>Announcements from the administrators, with downloadable PDFs.</span></div></div>
+ <p style="margin-top:14px">It is free, needs no account, and is built for students of the Centre for Advanced Studies, Lucknow — present and future.</p>
+ <h2>A gift from our journey</h2>
+ <p>This website is a gift from our four-year journey to everyone who walks the same path after us. We hope it makes your start easier than ours, and that it keeps growing long after we have left.</p>
+ <div class="sign">— Aviral Abhyuday and team<small>CampusVerse CAS · Centre for Advanced Studies, Lucknow</small></div>
+ <p style="margin-top:26px"><a class="btn" href="#library">Browse the library</a> &nbsp; <a class="btn" href="#syllabus" style="background:#fff;color:var(--navy);border:1px solid var(--navy)">View the syllabus</a></p>
+ </div></div>`;
+}
+function library(){
+ const L=S.lib;
+ return head('Library','Subject-wise notes, previous year papers, question banks and practice material.')+`<div class="wrap lib"><aside class="filters"><h3>Filter</h3><label>Branch</label><select id="lBranch">${opts(branchOpts(),L.branch,'All branches')}</select><label>Year</label><select id="lYear">${opts(YEARS,L.year,'All years')}</select><label>Semester</label><select id="lSem">${opts(SEMS,L.sem,'All semesters')}</select><label>Search</label><input id="lQ" value="${esc(L.q)}" placeholder="Subject, code or title"><button class="reset" id="lReset">Clear filters</button></aside><section id="libOut"></section></div>`;
+}
+function libOut(){
+ const L=S.lib,q=L.q.toLowerCase().trim();
+ const subOk=s=>(!L.branch||s.branch_id===L.branch)&&(!L.year||String(s.year_of_study)===L.year)&&(!L.sem||String(s.semester)===L.sem);
+ const resOk=r=>r.resource_type!=='tips'&&r.resource_type!=='syllabus'&&(!L.branch||r.branch_id===L.branch)&&(!L.year||String(yearOf(r))===L.year)&&(!L.sem||String(semOf(r))===L.sem);
+ const tabs=[['','Subjects'],...STUDY.map(t=>[t,TYPE[t]])];
+ let html=`<div class="tabs">${tabs.map(([v,l])=>`<button data-tab="${v}" class="${L.type===v?'on':''}">${esc(l)}</button>`).join('')}</div>`;
+ if(!L.type){
+  const subs=S.subjects.filter(s=>subOk(s)&&(!q||(s.name+' '+(s.code||'')).toLowerCase().includes(q)));
+  if(subs.length){
+   const groups=new Map();subs.forEach(s=>{const k=`${s.year_of_study}-${s.semester}`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(s)});
+   html+=[...groups.entries()].sort().map(([k,list])=>{const [y,sm]=k.split('-');return `<h4 class="sem">Year ${y} · Semester ${sm}</h4>`+list.map(s=>{const rs=S.res.filter(r=>r.subject_id===s.id);const n=rs.filter(r=>r.resource_type!=='tips'&&r.resource_type!=='syllabus').length;const hasSyl=rs.some(r=>r.resource_type==='syllabus');const tips=rs.filter(r=>r.resource_type==='tips').length;
+    return `<a class="scard" href="#subject/${s.id}"><span class="code">${esc(s.code||'—')}</span><div><b>${esc(s.name)}</b><small>${esc(bname(s.branch_id))} · ${n} file${n===1?'':'s'}${tips?` · ${tips} tip${tips===1?'':'s'}`:''}</small>${hasSyl?'<span class="tag">Syllabus</span>':''}</div><span class="go">Open →</span></a>`}).join('')}).join('');
+  }else html+='<div class="empty">No subjects match these filters yet.</div>';
+  if(q){const m=S.res.filter(r=>resOk(r)&&(r.title+' '+(r.description||'')).toLowerCase().includes(q));if(m.length)html+=`<h4 class="sem">Matching files</h4>`+m.map(r=>rrow(r)).join('');}
+ }else{
+  const rows=S.res.filter(r=>r.resource_type===L.type&&resOk(r)&&(!q||(r.title+' '+(r.description||'')+' '+(subj(r.subject_id)?.name||'')).toLowerCase().includes(q)));
+  if(!rows.length)html+=`<div class="empty">No ${esc(TYPE[L.type].toLowerCase())} found for these filters yet.</div>`;
+  else{const g=new Map();rows.forEach(r=>{const k=r.subject_id||'_';if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
+   html+=[...g.entries()].sort((a,b)=>(subj(a[0])?.name||'zzz').localeCompare(subj(b[0])?.name||'zzz')).map(([k,list])=>{const s=subj(k);return `<div class="rgroup"><h3>${s?`<a href="#subject/${s.id}">${esc(s.name)}</a><small>${esc(s.code||'')}</small>`:'Other'}</h3>${list.map(r=>rrow(r,false)).join('')}</div>`}).join('');}
+ }
+ $('libOut').innerHTML=html;
+}
+function subjectPage(id){
+ const s=subj(id);if(!s)return head('Subject not found','','Subject')+'<div class="wrap" style="padding:30px 24px"><div class="empty">This subject is not available. <a href="#library">Back to the library</a></div></div>';
+ const rs=S.res.filter(r=>r.subject_id===id);
+ const syl=rs.filter(r=>r.resource_type==='syllabus');
+ const tips=rs.filter(r=>r.resource_type==='tips');
+ const sections=STUDY.map(t=>[t,rs.filter(r=>r.resource_type===t)]).filter(([,l])=>l.length);
+ return head(s.name,[s.code,bname(s.branch_id),`Year ${s.year_of_study}`,`Semester ${s.semester}`].filter(Boolean).join(' · '),'Library › '+s.name).replace('<a href="#home">Home</a> › Library › ','<a href="#home">Home</a> › <a href="#library">Library</a> › ')
+ +`<div class="wrap" style="padding:28px 24px 60px">${syl.length?`<div class="rgroup"><h3>Syllabus</h3>${syl.map(r=>rrow(r,false)).join('')}</div>`:''}${sections.map(([t,l])=>`<div class="rgroup"><h3>${esc(TYPE[t])}<small>${l.length}</small></h3>${l.map(r=>rrow(r,false)).join('')}</div>`).join('')}${tips.length?`<div class="rgroup"><h3>Important tips<small>${tips.length}</small></h3>${tips.map(tipCard).join('')}</div>`:''}${!syl.length&&!sections.length&&!tips.length?'<div class="empty">Nothing has been uploaded for this subject yet. Please check back soon.</div>':''}<p><a href="#library">← Back to the library</a></p></div>`;
+}
+function syllabus(){
+ const A=S.syl;const all=S.res.filter(r=>r.resource_type==='syllabus');
+ const rows=all.filter(r=>(!A.branch||r.branch_id===A.branch)&&(!A.year||String(yearOf(r))===A.year));
+ const years=[...new Set(all.map(yearOf).filter(Boolean))].sort();
+ const pills=`<div class="pills" id="sylBranch"><button data-v="" class="${!A.branch?'on':''}">All branches</button>${S.branches.map(b=>`<button data-v="${b.id}" class="${A.branch===b.id?'on':''}">${esc(SHORT[b.code]||b.name)}</button>`).join('')}</div><div class="pills" id="sylYear"><button data-v="" class="${!A.year?'on':''}">All years</button>${(years.length?years:[1,2]).map(y=>`<button data-v="${y}" class="${A.year===String(y)?'on':''}">Year ${y}</button>`).join('')}</div>`;
+ let body;
+ if(!rows.length)body='<div class="empty">The syllabus for this selection has not been uploaded yet.</div>';
+ else{const g=new Map();rows.forEach(r=>{const k=`${r.branch_id}|${yearOf(r)||0}`;if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
+  body=[...g.entries()].sort().map(([k,list])=>{const [b,y]=k.split('|');return `<div class="rgroup"><h3>${esc(bname(b))}<small>${y!=='0'?'Year '+y:''}</small></h3>${list.map(r=>rrow(r)).join('')}</div>`}).join('');}
+ return head('Syllabus','Official syllabus documents, branch-wise and year-wise.')+`<div class="wrap" style="padding:26px 24px 60px">${pills}${body}</div>`;
+}
+function tips(){
+ const rows=S.res.filter(r=>r.resource_type==='tips'&&(!S.tipBranch||r.branch_id===S.tipBranch));
+ return head('Important tips','Short guides on how to study, prepare and score better.')+`<div class="wrap" style="padding:26px 24px 60px"><div class="pills" id="tipBranch"><button data-v="" class="${!S.tipBranch?'on':''}">All branches</button>${S.branches.map(b=>`<button data-v="${b.id}" class="${S.tipBranch===b.id?'on':''}">${esc(SHORT[b.code]||b.name)}</button>`).join('')}</div>${rows.length?rows.map(tipCard).join(''):'<div class="empty">No tips have been published yet.</div>'}</div>`;
+}
+const isPdf=u=>/\.pdf(\?|$)/i.test(u||'');
+const isImg=u=>/\.(jpe?g|png|webp)(\?|$)/i.test(u||'');
+const isHosted=u=>/\/storage\/v1\/object\/public\//.test(u||'');
+const dlUrl=(u,name)=>u+(u.includes('?')?'&':'?')+'download='+encodeURIComponent(name);
+const safeName=(t,e)=>((t||'notice').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'notice')+'.'+e;
+function attachment(a){
+ const u=a.attachment_url;if(!u)return '';
+ if(isPdf(u))return `<div class="att"><span class="ext">PDF</span><div><b>${esc(a.title)}</b><br><small style="color:var(--muted)">PDF attachment</small></div><div class="racts"><button class="open" data-pdfprev="${esc(u)}">Preview</button><a class="open" href="${esc(u)}" target="_blank" rel="noopener">View</a><a class="open solid" href="${esc(isHosted(u)?dlUrl(u,safeName(a.title,'pdf')):u)}" ${isHosted(u)?'':'target="_blank" rel="noopener"'}>Download</a></div></div>`;
+ if(isImg(u)){const e=(u.split('?')[0].split('.').pop()||'jpg').toLowerCase();return `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Notice attachment"></a><div class="racts" style="margin:0 0 6px"><a class="open" href="${esc(u)}" target="_blank" rel="noopener">View</a>${isHosted(u)?`<a class="open solid" href="${esc(dlUrl(u,safeName(a.title,e)))}">Download</a>`:''}</div>`}
+ return `<div class="att"><span class="ext">LINK</span><div><b>Attached link</b></div><div class="racts"><a class="open solid" href="${esc(u)}" target="_blank" rel="noopener">Open ↗</a></div></div>`;
+}
+function notices(){
+ return head('Notices','Announcements from the administrators.')+`<div class="wrap" style="padding:26px 24px 60px">${S.noticeError?`<div class="warn">Notices could not be loaded: ${esc(S.noticeError)}<br><small>Administrator: run migration 011 in Supabase → SQL Editor.</small></div>`:''}${S.notices.length?S.notices.map(a=>`<article class="notice"><h3>${esc(a.title)}</h3><time>${fmt(a.published_at)} · ${esc(a.category)}</time><p>${esc(a.body)}</p>${attachment(a)}</article>`).join(''):'<div class="empty">No notices right now.</div>'}</div>`;
+}
+
+/* ---------- router ---------- */
+function route(){
+ const [page,arg]=(location.hash.slice(1)||'home').split('/');
+ const views={home,library,syllabus,tips,notices,about};
+ $('app').innerHTML=page==='subject'?subjectPage(arg):(views[page]||home)();
+ document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.p===(page==='subject'?'library':(views[page]?page:'home'))));
+ $('mainNav').classList.remove('open');
+ if(page==='library')libOut();
+ window.scrollTo(0,0);
+}
+function go(page,patch){if(page==='library'){S.lib={type:'',branch:'',year:'',sem:'',q:'',...patch};}if(location.hash==='#'+page)route();else location.hash='#'+page;}
+
+document.addEventListener('click',e=>{
+ const dl=e.target.closest('[data-dl]');if(dl){e.preventDefault();openResource(dl.dataset.dl,'download');return;}
+ const o=e.target.closest('[data-open]');if(o){e.preventDefault();openResource(o.dataset.open,'view');return;}
+ const pv=e.target.closest('[data-pdfprev]');if(pv){e.preventDefault();const box=pv.closest('.att');let f=box.querySelector('iframe');if(f){f.remove();pv.textContent='Preview'}else{f=document.createElement('iframe');f.className='pdfframe';f.src=pv.dataset.pdfprev;f.title='PDF preview';box.appendChild(f);box.classList.add('pdfprev');pv.textContent='Hide preview'}return;}
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,{type:g.dataset.type||'',branch:g.dataset.branch||'',year:g.dataset.year||''});return;}
+ const t=e.target.closest('[data-tab]');if(t){S.lib.type=t.dataset.tab;libOut();return;}
+ const sb=e.target.closest('#sylBranch button');if(sb){S.syl.branch=sb.dataset.v;route();return;}
+ const sy=e.target.closest('#sylYear button');if(sy){S.syl.year=sy.dataset.v;route();return;}
+ const tb=e.target.closest('#tipBranch button');if(tb){S.tipBranch=tb.dataset.v;route();return;}
+ if(e.target.id==='lReset'){S.lib={type:S.lib.type,branch:'',year:'',sem:'',q:''};route();}
+});
+document.addEventListener('input',e=>{
+ const m={lBranch:'branch',lYear:'year',lSem:'sem',lQ:'q'}[e.target.id];if(m){S.lib[m]=e.target.value;libOut();}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='finder'){e.preventDefault();go('library',{branch:$('fBranch').value,year:$('fYear').value,q:$('fQ').value.trim()});}});
+$('menuBtn').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
+window.addEventListener('hashchange',route);
+$('app').innerHTML='<div class="wrap" style="padding:60px 24px"><div class="empty">Loading…</div></div>';
+const NOTE_SVG="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#17397a"/><path d="M26 44V20l20-5v24" fill="none" stroke="#d99a1b" stroke-width="3.5" stroke-linejoin="round"/><circle cx="21" cy="44" r="5.5" fill="#d99a1b"/><circle cx="41" cy="39" r="5.5" fill="#d99a1b"/></svg>');
+function tracksOf(c){
+ if(!c)return [];
+ if(Array.isArray(c.tracks))return c.tracks.filter(t=>t&&t.url);
+ return c.url?[{title:c.title||'Background music',url:c.url}]:[]; // older single-song setting
+}
+function initMusic(){
+ const c=S.bgm;const tracks=tracksOf(c);if(!c||!c.enabled||!tracks.length)return;
+ let muted=false;try{muted=localStorage.getItem('cv-bgm-muted')==='1'}catch(e){}
+ let min=false;try{min=localStorage.getItem('cv-bgm-min')==='1'}catch(e){}
+ let i=0,fails=0;
+ const a=new Audio();a.preload='auto';a.volume=Math.min(1,Math.max(0,Number(c.volume)||0.3));
+ const box=document.createElement('div');box.className='mp'+(min?' min':'');box.id='bgmBox';
+ box.innerHTML=`<img class="cover" alt="Album cover"><div class="mi"><div class="mt"></div><div class="ma"></div><div class="mn"></div></div><div class="ctl"><button class="pv" title="Previous song" aria-label="Previous song">⏮</button><button class="pp" title="Play / pause" aria-label="Play or pause music">▶</button><button class="nx" title="Next song" aria-label="Next song">⏭</button><button class="mm" title="Minimise" aria-label="Minimise player">–</button></div>`;
+ document.body.appendChild(box);
+ const q=sel=>box.querySelector(sel);const cover=q('.cover');
+ cover.onerror=()=>{if(cover.src!==NOTE_SVG)cover.src=NOTE_SVG};
+ if(tracks.length<2){q('.pv').style.display='none';q('.nx').style.display='none'}
+ const paint=()=>{q('.pp').textContent=a.paused?'▶':'⏸';q('.pp').setAttribute('aria-label',a.paused?'Play music':'Pause music');q('.mm').textContent=box.classList.contains('min')?'+':'–';q('.mm').title=box.classList.contains('min')?'Expand player':'Minimise'};
+ function show(k){
+  const t=tracks[k];cover.src=t.cover_url||NOTE_SVG;
+  q('.mt').textContent=t.title||'Untitled';q('.ma').textContent=[t.artist,t.album].filter(Boolean).join(' · ');q('.mn').textContent=tracks.length>1?`Song ${k+1} of ${tracks.length}`:'';
+  box.title=[t.title,t.artist].filter(Boolean).join(' — ');
+  if('mediaSession' in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title||'',artist:t.artist||'CampusVerse CAS',album:t.album||'',artwork:t.cover_url?[{src:t.cover_url,sizes:'512x512'}]:[]})}catch(e){}}
+ }
+ function load(k,autoplay){i=(k+tracks.length)%tracks.length;a.src=tracks[i].url;show(i);if(autoplay)a.play().then(paint).catch(paint);else paint()}
+ const start=()=>a.play().then(paint).catch(paint);
+ a.addEventListener('play',paint);a.addEventListener('pause',paint);
+ a.addEventListener('playing',()=>{fails=0});
+ a.addEventListener('ended',()=>load(i+1,true)); // after the last song it goes back to the first = endless loop
+ a.addEventListener('error',()=>{if(++fails<tracks.length)load(i+1,true);else paint()}); // skip a broken file, stop only if all fail
+ q('.pp').onclick=()=>{if(a.paused){try{localStorage.removeItem('cv-bgm-muted')}catch(e){}start()}else{a.pause();try{localStorage.setItem('cv-bgm-muted','1')}catch(e){}}};
+ q('.nx').onclick=()=>load(i+1,!a.paused||!muted);
+ q('.pv').onclick=()=>load(a.currentTime>4?i:i-1,!a.paused||!muted);
+ q('.mm').onclick=()=>{box.classList.toggle('min');try{localStorage.setItem('cv-bgm-min',box.classList.contains('min')?'1':'0')}catch(e){}paint()};
+ if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>start());navigator.mediaSession.setActionHandler('pause',()=>a.pause());navigator.mediaSession.setActionHandler('nexttrack',()=>load(i+1,true));navigator.mediaSession.setActionHandler('previoustrack',()=>load(i-1,true))}catch(e){}}
+ load(0,false);
+ if(!muted){start();const first=e=>{document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);if(e.target.closest&&e.target.closest('#bgmBox'))return;if(a.paused)start()};document.addEventListener('pointerdown',first);document.addEventListener('keydown',first)}
+}
+load().then(()=>{route();initMusic()});
+</script>
+</body></html>
