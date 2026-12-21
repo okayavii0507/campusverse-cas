@@ -68,3 +68,6 @@ Bandwidth is an estimate from what the site serves; Supabase's usage page is the
 - The Music page lists the songs ("Songs change every month. This month's top N songs."), with Play all, Stop music and a volume slider. Admin → Background music has an optional message box for this page.
 - While music plays, a small player follows visitors to other pages (never on the home page before they start music). It has a × to hide it (music keeps playing), and a volume slider. They stop the music from the Music page.
 - A "Now playing" note appears at the top right whenever a new song starts.
+
+
+- v20.3: music player is a resizable window (drag any edge/corner; double-click the top-left corner to reset), has minimise / maximise / close buttons, sits bottom-right, comes back when the Music tab is opened, and the Now-playing popup is larger. Only `index.html` changed.
