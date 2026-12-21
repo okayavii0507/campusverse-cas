@@ -58,15 +58,21 @@ details.tip{border:1px solid var(--line);border-left:4px solid var(--gold);backg
 .mp .mm{font-size:14px;opacity:.8}
 @media(max-width:700px){.mp{left:10px;bottom:10px}}
 footer{background:var(--navy2);color:#b9c6e0;padding:36px 0 22px;margin-top:0;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}footer b{color:#fff;font:700 18px var(--serif);display:block;margin-bottom:6px}footer a{color:#dbe5fa;display:block;margin:4px 0}footer .fine{width:100%;border-top:1px solid #ffffff22;padding-top:14px;font-size:13px;color:#93a3c4}
+.credit{display:inline-block!important;margin:6px 0 0!important;color:#dbe5fa!important;text-decoration:none;border-bottom:1px dashed #f0c568;padding-bottom:1px}.credit b{display:inline!important;font:700 14px var(--sans)!important;color:#f0c568!important;margin:0!important}.credit:hover{border-bottom-style:solid;text-decoration:none}.credit:hover b{color:#fff!important}
+.about{max-width:780px}.about h2{font:700 24px var(--serif);color:var(--navy);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold);display:inline-block}.about h2:first-child{margin-top:0}.about p{font-size:17px;line-height:1.75;margin:0 0 14px}
+.about .pull{border-left:4px solid var(--gold);background:var(--soft);padding:14px 18px;font:600 19px/1.55 var(--serif);color:var(--navy);margin:22px 0}
+.abt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 4px;max-width:1000px}.abt div{border:1px solid var(--line);border-top:3px solid var(--gold);padding:14px 16px;background:#fff}.abt b{display:block;font:700 17px var(--serif);color:var(--navy);margin-bottom:3px}.abt span{font-size:14px;color:var(--muted)}
+.sign{margin-top:26px;font:600 18px var(--serif);color:var(--navy)}.sign small{display:block;font:400 14px var(--sans);color:var(--muted)}
+@media(max-width:900px){.abt{grid-template-columns:1fr}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:36px}.quick{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}.lib{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:700px){.wrap{padding:0 16px}.util span:first-child{display:none}.util .wrap{justify-content:flex-end}.menu{display:block}nav.main{display:none}nav.main.open{display:block}nav.main .wrap{flex-direction:column;padding:0}.title b{font-size:21px}.title span{display:none}.crest{width:44px;height:44px;flex-basis:44px;font-size:20px}.quick{grid-template-columns:1fr}.scard{flex-wrap:wrap}.scard .code{flex-basis:100%}.rrow{flex-wrap:wrap}.racts{margin-left:60px}.list li{flex-direction:column;gap:2px}.lib{padding:20px 16px 40px}}
 </style></head>
 <body>
-<div class="util"><div class="wrap"><span>Centre for Advanced Studies, Lucknow</span><span><a href="#notices">Notices</a><a href="admin.html">Admin</a></span></div></div>
+<div class="util"><div class="wrap"><span>Centre for Advanced Studies, Lucknow</span><span><a href="#about">About us</a><a href="#notices">Notices</a><a href="admin.html">Admin</a></span></div></div>
 <div class="masthead"><div class="wrap"><div class="crest" aria-hidden="true">CV</div><div class="title"><b>CampusVerse CAS</b><span>ACADEMIC RESOURCE PORTAL · SYLLABUS · NOTES · PAPERS</span></div><button class="menu" id="menuBtn" aria-label="Menu">☰ Menu</button></div></div>
 <nav class="main" id="mainNav"><div class="wrap"><a href="#home" data-p="home">Home</a><a href="#syllabus" data-p="syllabus">Syllabus</a><a href="#library" data-p="library">Library</a><a href="#tips" data-p="tips">Important tips</a><a href="#notices" data-p="notices">Notices</a></div></nav>
 <main id="app"></main>
-<footer><div class="wrap"><div><b>CampusVerse CAS</b>Study material for the students of the Centre for Advanced Studies, Lucknow.<br>Free to read and download. No account needed.</div><div><b>Explore</b><a href="#syllabus">Syllabus</a><a href="#library">Subject-wise library</a><a href="#tips">Important tips</a><a href="#notices">Notices</a></div><div class="fine">© 2026 CampusVerse CAS · A student-run platform. Material is uploaded by the site administrators.<br><span style="color:#dbe5fa">Created by <b style="display:inline;font:inherit;font-weight:700;color:#f0c568;margin:0">Aviral Abhyuday</b> · Mechanical and Mechatronics Engineering</span></div></div></footer>
+<footer><div class="wrap"><div><b>CampusVerse CAS</b>Study material for the students of the Centre for Advanced Studies, Lucknow.<br>Free to read and download. No account needed.</div><div><b>Explore</b><a href="#syllabus">Syllabus</a><a href="#library">Subject-wise library</a><a href="#tips">Important tips</a><a href="#notices">Notices</a><a href="#about">About us</a></div><div class="fine">© 2026 CampusVerse CAS · A student-run platform. Material is uploaded by the site administrators.<br><a href="#about" class="credit">Created by <b>Aviral Abhyuday and team</b></a></div></div></footer>
 
 <script type="module">
 import { supabase, isConfigured, configMessage, escapeHtml as esc } from './src/supabase-client.js';
@@ -185,6 +191,23 @@ function home(){
 }
 function head(title,desc,crumb){return `<div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> › ${esc(crumb||title)}</div><h1>${esc(title)}</h1>${desc?`<p>${esc(desc)}</p>`:''}</div></div>${banner()}`}
 
+function about(){
+ return head('About us','The story behind CampusVerse CAS.')+`<div class="wrap" style="padding:30px 24px 60px"><div class="about">
+ <h2>Why we built this</h2>
+ <p>We were the <b>first batch of our college</b>. When we walked in, everything was new — and there were no seniors to ask. Our syllabus and curriculum were also very different from those of other colleges, so there was no ready-made guidance to follow.</p>
+ <p>So we learned, we stumbled, and we learned again.</p>
+ <div class="pull">Not everything can be taken care of by the college. Some things have to be done by us — things that start a trend and stay even after we leave.</div>
+ <p>Every college has an alumni base and a website. We thought: why not build something ourselves, as students? It began as one idea. We shared it with our friends, and together we decided to make it real. That idea is <b>CampusVerse CAS</b>.</p>
+ <h2>How it can help you</h2>
+ <p>Whatever we had to figure out the hard way, we want you to find in one place.</p>
+ <div class="abt"><div><b>Syllabus</b><span>Branch-wise and year-wise, so you know exactly what is taught.</span></div><div><b>Notes</b><span>Subject-wise study notes for every semester.</span></div><div><b>Previous year papers</b><span>Understand the exam pattern before you sit the exam.</span></div><div><b>Question banks</b><span>Practice sheets and questions to prepare with.</span></div><div><b>Important tips</b><span>Short guides on how to study and prepare for each subject.</span></div><div><b>Notices</b><span>Announcements from the administrators, with downloadable PDFs.</span></div></div>
+ <p style="margin-top:14px">It is free, needs no account, and is built for students of the Centre for Advanced Studies, Lucknow — present and future.</p>
+ <h2>A gift from our journey</h2>
+ <p>This website is a gift from our four-year journey to everyone who walks the same path after us. We hope it makes your start easier than ours, and that it keeps growing long after we have left.</p>
+ <div class="sign">— Aviral Abhyuday and team<small>CampusVerse CAS · Centre for Advanced Studies, Lucknow</small></div>
+ <p style="margin-top:26px"><a class="btn" href="#library">Browse the library</a> &nbsp; <a class="btn" href="#syllabus" style="background:#fff;color:var(--navy);border:1px solid var(--navy)">View the syllabus</a></p>
+ </div></div>`;
+}
 function library(){
  const L=S.lib;
  return head('Library','Subject-wise notes, previous year papers, question banks and practice material.')+`<div class="wrap lib"><aside class="filters"><h3>Filter</h3><label>Branch</label><select id="lBranch">${opts(branchOpts(),L.branch,'All branches')}</select><label>Year</label><select id="lYear">${opts(YEARS,L.year,'All years')}</select><label>Semester</label><select id="lSem">${opts(SEMS,L.sem,'All semesters')}</select><label>Search</label><input id="lQ" value="${esc(L.q)}" placeholder="Subject, code or title"><button class="reset" id="lReset">Clear filters</button></aside><section id="libOut"></section></div>`;
@@ -253,7 +276,7 @@ function notices(){
 /* ---------- router ---------- */
 function route(){
  const [page,arg]=(location.hash.slice(1)||'home').split('/');
- const views={home,library,syllabus,tips,notices};
+ const views={home,library,syllabus,tips,notices,about};
  $('app').innerHTML=page==='subject'?subjectPage(arg):(views[page]||home)();
  document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.p===(page==='subject'?'library':(views[page]?page:'home'))));
  $('mainNav').classList.remove('open');
