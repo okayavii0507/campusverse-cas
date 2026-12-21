@@ -93,6 +93,7 @@ body.bg-page::before{content:"";position:fixed;inset:0;z-index:-1;background:lin
 
 <script type="module">
 import {initExtras} from '/src/extras.js';
+import {initControls,controls,refreshControls,notify,logTraffic} from '/src/controls.js';
 import { supabase, isConfigured, configMessage, escapeHtml as esc } from './src/supabase-client.js';
 import { STORAGE_BUCKET } from './src/supabase-config.js';
 const $=id=>document.getElementById(id);
@@ -155,6 +156,7 @@ async function fileUrl(r,download){
   if(!error&&data?.signedUrl)return data.signedUrl;
   firstErr=error;
  }catch(e){firstErr=e}
+ await refreshControls();if(controls().downloads===false)throw new Error('PAUSED'); // switched off since this page was opened
  // 2) Fallback: the old Edge Function, if it happens to be working.
  try{
   const {data,error}=await supabase.functions.invoke('resource-download',{body:{resource_id:r.id}});
@@ -168,6 +170,7 @@ async function openResource(id,mode){
  const r=S.res.find(x=>x.id===id);if(!r)return;
  if(r.external_url){window.open(r.external_url,'_blank','noopener');return;}
  if(!r.storage_path){alert('No file is attached to this item.');return;}
+ if(controls().downloads===false){notify(controls().message);return;}
  const download=mode==='download';
  // open the tab immediately (inside the click) so pop-up blockers allow it
  const w=download?null:window.open('','_blank');
@@ -176,7 +179,8 @@ async function openResource(id,mode){
   if(download){const a=document.createElement('a');a.href=u;a.download=dlName(r);a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
   else if(w){w.opener=null;w.location.href=u}
   else location.href=u;
- }catch(e){if(w)w.close();alert('Could not open the file. '+(e.message||e)+'\n\nIf this keeps happening, tell the administrator to run migration 010 in Supabase.');}
+  logTraffic(download?'download':'view',r.id);
+ }catch(e){if(w)w.close();if(e&&e.message==='PAUSED'){notify(controls().message);return;}alert('Could not open the file. '+(e.message||e)+'\n\nIf this keeps happening, tell the administrator to run migration 010 in Supabase.');}
 }
 const ext=r=>r.external_url?'LINK':((r.storage_path||'').split('.').pop().toUpperCase().slice(0,4)||'FILE');
 function rrow(r,withSubject=true){
@@ -338,11 +342,12 @@ function tracksOf(c){
  return c.url?[{title:c.title||'Background music',url:c.url}]:[]; // older single-song setting
 }
 function initMusic(){
- const c=S.bgm;const tracks=tracksOf(c);if(!c||!c.enabled||!tracks.length)return;
+ const c=S.bgm;const tracks=tracksOf(c);if(!c||!c.enabled||!tracks.length||controls().music===false||document.getElementById('bgmBox'))return;
  let muted=false;try{muted=localStorage.getItem('cv-bgm-muted')==='1'}catch(e){}
  let min=false;try{min=localStorage.getItem('cv-bgm-min')==='1'}catch(e){}
  let i=0,fails=0;
- const a=new Audio();a.preload='auto';a.volume=Math.min(1,Math.max(0,Number(c.volume)||0.3));
+ const lazy=controls().music_lazy!==false; // light mode: songs are fetched only when the visitor starts the music
+ const a=new Audio();a.preload=lazy?'none':'auto';a.volume=Math.min(1,Math.max(0,Number(c.volume)||0.3));
  const box=document.createElement('div');box.className='mp'+(min?' min':'');box.id='bgmBox';
  const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
  const SHUF=svg('<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'),REP=svg('<path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>'),REP1=REP.replace('</svg>','<path d="M11 10h1v4"/></svg>');
@@ -401,15 +406,21 @@ function initMusic(){
  q('.rp').onclick=()=>{rep={off:'all',all:'one',one:'off'}[rep];put('cv-bgm-repeat',rep);modes()};
  q('.ex').onclick=()=>expand(!box.classList.contains('full'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('full'))expand(false)});
- a.addEventListener('error',()=>{if(++fails<tracks.length)load(step(1),true);else paint()}); // skip a broken file, stop only if all fail
+ let killed=false,logged='';
+ a.addEventListener('error',()=>{if(killed)return;if(++fails<tracks.length)load(step(1),true);else paint()}); // skip a broken file, stop only if all fail
  q('.pp').onclick=()=>{if(a.paused){try{localStorage.removeItem('cv-bgm-muted')}catch(e){}start()}else{a.pause();try{localStorage.setItem('cv-bgm-muted','1')}catch(e){}}};
  q('.nx').onclick=()=>load(step(1),!a.paused||!muted);
  q('.pv').onclick=()=>load(a.currentTime>4?i:step(-1),!a.paused||!muted);
  q('.mm').onclick=()=>{box.classList.toggle('min');try{localStorage.setItem('cv-bgm-min',box.classList.contains('min')?'1':'0')}catch(e){}paint();place()};
  if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>start());navigator.mediaSession.setActionHandler('pause',()=>a.pause());navigator.mediaSession.setActionHandler('nexttrack',()=>load(step(1),true));navigator.mediaSession.setActionHandler('previoustrack',()=>load(step(-1),true))}catch(e){}}
  makeOrder();modes();load(0,false);place();
- if(!muted){start();const first=e=>{document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);if(e.target.closest&&e.target.closest('#bgmBox'))return;if(a.paused)start()};document.addEventListener('pointerdown',first);document.addEventListener('keydown',first)}
+ window.addEventListener('cv-controls',()=>{ // music switch changed from the admin panel while this page is open
+  if(controls().music===false){killed=true;if(box.classList.contains('full'))expand(false);a.pause();a.removeAttribute('src');a.load();box.style.display='none'}
+  else if(killed){killed=false;box.style.display='';load(i,false);place()}
+ });
+ a.addEventListener('playing',()=>{const t=tracks[i];if(t&&t.path&&logged!==a.src){logged=a.src;logTraffic('music',t.path)}});
+ if(!muted){if(!lazy)start();const first=e=>{document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);if(e.target.closest&&e.target.closest('#bgmBox'))return;if(a.paused)start()};document.addEventListener('pointerdown',first);document.addEventListener('keydown',first)}
 }
-load().then(()=>{route();initMusic();initExtras({S,esc,supabase,fmt})});
+load().then(async()=>{await initControls(supabase);route();initMusic();window.addEventListener('cv-controls',initMusic);initExtras({S,esc,supabase,fmt})});
 </script>
 </body></html>

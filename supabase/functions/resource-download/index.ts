@@ -9,6 +9,9 @@ Deno.serve(async (req) => {
     const url = Deno.env.get("SUPABASE_URL")!;
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    // Respect the "Downloads" switch in Admin → Traffic & controls (this function bypasses row-level security).
+    const { data: ctl } = await admin.from("site_settings").select("value").eq("key", "controls").maybeSingle();
+    if (ctl?.value?.downloads === false) return new Response(JSON.stringify({ error: "Downloads are paused." }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     const { data: resource, error } = await admin.from("resources").select("id,status,storage_path").eq("id", resource_id).maybeSingle();
     if (error) throw error;
     if (!resource || resource.status !== "published" || !resource.storage_path) return new Response(JSON.stringify({ error: "Resource is unavailable." }), { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } });

@@ -1,4 +1,6 @@
-# CampusVerse CAS — Academic Resource Portal (v15)
+# CampusVerse CAS — Academic Resource Portal (v20.1)
+
+v20.1 = v20 + **Admin → Traffic & controls** (see the end of this file). Nothing else was changed.
 
 A focused study-material website for the Centre for Advanced Studies, Lucknow.
 Public, no sign-up: students browse and download **syllabus, subject-wise notes, previous year papers,
@@ -51,3 +53,12 @@ question banks, practice sheets, lectures and important tips**. Only administrat
 - Existing uploads keep working. Old resource types are unchanged.
 - Resources without a subject (uploaded before v12) are still listed under *Library → type tabs* under “Other”.
 - Never put the `service_role` key in browser code.
+
+## v20.1 — Traffic & controls
+Run `supabase/migrations/011_traffic_controls.sql` once in Supabase → SQL Editor (after 000 and 010), then redeploy the site.
+Admin → **Traffic & controls** gives you:
+- **Emergency switches**: Downloads and file viewing, Background music, WhatsApp sharing. The Downloads switch is enforced by Supabase itself (students cannot get file links while it is off); music and WhatsApp are hidden on open pages within about a minute. You, as admin, can still open files.
+- **Live usage** (refreshes every 30 s): file storage and database size from Supabase, plus estimated bandwidth, per-hour chart, biggest files, surge warnings.
+- **Auto-protect** (optional): turns Downloads off by itself if too many files are opened within 10 minutes.
+- **Music light mode** (on by default): songs are fetched only when a visitor starts the music, instead of on every page load.
+Bandwidth is an estimate from what the site serves; Supabase's usage page is the billing truth. Notice attachments, songs and the home background sit in public storage, so those are hidden by the site when paused rather than blocked by the database.
