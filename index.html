@@ -67,6 +67,15 @@ footer{background:var(--navy2);color:#b9c6e0;padding:36px 0 22px;margin-top:0;fo
 @media(max-width:900px){.abt{grid-template-columns:1fr}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:36px}.quick{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}.lib{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:700px){.wrap{padding:0 16px}.util span:first-child{display:none}.util .wrap{justify-content:flex-end}.menu{display:block}nav.main{display:none}nav.main.open{display:block}nav.main .wrap{flex-direction:column;padding:0}.title b{font-size:21px}.title span{display:none}.logo{height:46px}.quick{grid-template-columns:1fr}.scard{flex-wrap:wrap}.scard .code{flex-basis:100%}.rrow{flex-wrap:wrap}.racts{margin-left:60px}.list li{flex-direction:column;gap:2px}.lib{padding:20px 16px 40px}}
+/* admin-chosen background */
+.hero.pic{background:linear-gradient(rgba(10,31,71,var(--dim)),rgba(10,31,71,var(--dim))),var(--bgimg) center/cover no-repeat}.hero.pic:before{display:none}
+body.bg-page::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(255,255,255,var(--dim)),rgba(255,255,255,var(--dim))),var(--bgimg) center/cover no-repeat}
+.bg-page .hero{background:rgba(10,31,71,.68)}.bg-page .hero:before{display:none}
+.bg-page section.block,.bg-page section.block.alt{background:none;border:0;padding:16px}
+.bg-page section.block[style]{padding-top:0!important}
+.bg-page section.block>.wrap{background:rgba(255,255,255,.9);border-radius:6px;padding-top:24px;padding-bottom:24px}
+.bg-page .pagehead{background:rgba(242,245,250,.9)}
+.bg-page .lib,.bg-page #app>.wrap:not(.lib){background:rgba(255,255,255,.92);border-radius:6px;margin-top:16px;margin-bottom:16px}
 </style></head>
 <body>
 <div class="util"><div class="wrap"><span>Centre for Advanced Studies, Lucknow</span><span><a href="#about">About us</a><a href="#notices">Notices</a><a href="admin.html">Admin</a></span></div></div>
@@ -83,7 +92,7 @@ const SHORT={'CSE':'CSE','CSE-AIML':'CSE (AI & ML)','MME':'Mechanical & Mechatro
 const TYPE={notes:'Notes',pyq:'Previous year papers',question_bank:'Question banks',practice_sheet:'Practice sheets',random_exercise:'Random exercises',lecture:'Lectures',syllabus:'Syllabus',tips:'Important tips'};
 const ONE={notes:'Notes',pyq:'Previous year paper',question_bank:'Question bank',practice_sheet:'Practice sheet',random_exercise:'Random exercise',lecture:'Lecture',syllabus:'Syllabus',tips:'Tip'};
 const STUDY=['notes','pyq','question_bank','practice_sheet','random_exercise','lecture'];
-const S={noticeError:'',bgm:null,branches:[],subjects:[],res:[],notices:[],error:'',lib:{type:'',branch:'',year:'',sem:'',q:''},syl:{branch:'',year:''},tipBranch:''};
+const S={noticeError:'',bgm:null,bg:null,branches:[],subjects:[],res:[],notices:[],error:'',lib:{type:'',branch:'',year:'',sem:'',q:''},syl:{branch:'',year:''},tipBranch:''};
 const fmt=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
 const subj=id=>S.subjects.find(x=>x.id===id);
 const bname=id=>{const b=S.branches.find(x=>x.id===id);return b?(SHORT[b.code]||b.name):''};
@@ -117,6 +126,7 @@ async function load(){
    supabase.from('site_settings').select('value').eq('key','bgm').maybeSingle()
   ]);
   S.bgm=m?.data?.value||null;
+  const hb=await supabase.from('site_settings').select('value').eq('key','home_bg').maybeSingle();S.bg=hb?.data?.value||null;
   if(s.error)throw s.error;if(r.error)throw r.error;
   S.subjects=s.data||[];S.res=r.data||[];
   const map=new Map();(b.data||[]).forEach(x=>map.set(x.id,x));S.subjects.forEach(x=>x.branches&&map.set(x.branches.id,x.branches));S.res.forEach(x=>x.branches&&map.set(x.branches.id,x.branches));
@@ -271,7 +281,15 @@ function attachment(a){
  return `<div class="att"><span class="ext">LINK</span><div><b>Attached link</b></div><div class="racts"><a class="open solid" href="${esc(u)}" target="_blank" rel="noopener">Open ↗</a></div></div>`;
 }
 function notices(){
- return head('Notices','Announcements from the administrators.')+`<div class="wrap" style="padding:26px 24px 60px">${S.noticeError?`<div class="warn">Notices could not be loaded: ${esc(S.noticeError)}<br><small>Administrator: run migration 011 in Supabase → SQL Editor.</small></div>`:''}${S.notices.length?S.notices.map(a=>`<article class="notice"><h3>${esc(a.title)}</h3><time>${fmt(a.published_at)} · ${esc(a.category)}</time><p>${esc(a.body)}</p>${attachment(a)}</article>`).join(''):'<div class="empty">No notices right now.</div>'}</div>`;
+ return head('Notices','Announcements from the administrators.')+`<div class="wrap" style="padding:26px 24px 60px">${S.noticeError?`<div class="warn">Notices could not be loaded: ${esc(S.noticeError)}<br><small>Administrator: run migration 010 in Supabase → SQL Editor.</small></div>`:''}${S.notices.length?S.notices.map(a=>`<article class="notice"><h3>${esc(a.title)}</h3><time>${fmt(a.published_at)} · ${esc(a.category)}</time><p>${esc(a.body)}</p>${attachment(a)}</article>`).join(''):'<div class="empty">No notices right now.</div>'}</div>`;
+}
+
+function applyBackground(page){
+ const c=S.bg,on=!!(c&&c.enabled&&c.url),where=c?.where||'home',isHome=page==='home';
+ const full=on&&(where==='all'||(where==='home'&&isHome));
+ document.body.classList.toggle('bg-page',full);
+ if(on){const st=document.body.style;st.setProperty('--bgimg',`url(${JSON.stringify(c.url)})`);st.setProperty('--dim',String(Math.min(85,Math.max(0,Number(c.dim??40)))/100))}
+ if(on&&where==='banner'&&isHome)document.querySelector('.hero')?.classList.add('pic');
 }
 
 /* ---------- router ---------- */
@@ -280,6 +298,7 @@ function route(){
  const views={home,library,syllabus,tips,notices,about};
  $('app').innerHTML=page==='subject'?subjectPage(arg):(views[page]||home)();
  document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.p===(page==='subject'?'library':(views[page]?page:'home'))));
+ applyBackground(page==='subject'||views[page]?page:'home');
  $('mainNav').classList.remove('open');
  if(page==='library')libOut();
  window.scrollTo(0,0);

@@ -20,6 +20,9 @@ question banks, practice sheets, lectures and important tips**. Only administrat
   - About page (opens inside the site) reached from the footer credit "Created by Aviral Abhyuday and team".
   - Admin → Overview → **Run setup check** tells you exactly what the public site can and cannot see.
 
+## What changed in v16
+- Admin → **Home background**: upload a picture, choose where it shows, set how faded it is, or remove it.
+
 ## Admin workflow
 1. **Subjects → Create a subject** (name, code, branch, year, semester).
 2. Click **Open & upload** on the subject → **Upload to this subject** (notes, previous year paper, question bank,
