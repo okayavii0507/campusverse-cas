@@ -23,6 +23,7 @@
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters input,.filters select{border:1px solid #b8c3d8;border-radius:3px;padding:8px 10px;background:#fff;min-width:150px}
 .empty{padding:26px;text-align:center;color:var(--muted)}.note{background:#fff7e0;border:1px solid #ecd28a;color:#6a4b00;padding:11px 15px;margin-bottom:16px;font-size:14px}.back{background:none;border:0;color:var(--blue);font-weight:600;padding:0;margin-bottom:10px}
 .drop{border:1px dashed #9fb0cf;background:#f8faff;padding:14px}.drop input{margin-top:6px}
+.trk{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);margin-bottom:8px;background:#fff;flex-wrap:wrap}.trk img{width:56px;height:56px;object-fit:cover;border-radius:3px;background:#e8eefb;flex:0 0 56px}.trk .ti{flex:1;min-width:190px;display:grid;gap:4px}.trk .ti input{border:1px solid #b8c3d8;border-radius:3px;padding:6px 8px;width:100%}.trk .n{font-weight:700;color:var(--muted);width:22px;text-align:center}.trk small{color:var(--muted)}a.mini{text-decoration:none;display:inline-block}
 .toast{position:fixed;right:22px;bottom:22px;background:var(--navy2);color:#fff;padding:12px 18px;max-width:380px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:30;border-left:4px solid var(--gold)}.toast.show{opacity:1;transform:none}
 #gate{position:fixed;inset:0;z-index:99;background:var(--navy2);display:flex;align-items:center;justify-content:center;padding:20px}#gate .box{background:#fff;padding:30px;width:min(420px,100%);border-top:4px solid var(--gold)}#gate h1{font:700 24px var(--serif);color:var(--navy);margin:0 0 6px}#gate label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 4px}#gate input{width:100%;padding:10px;border:1px solid #b8c3d8;border-radius:3px}#gate .btn{width:100%;margin-top:18px}#gMsg{color:var(--red);font-size:14px;margin-top:10px}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:fixed;left:-250px;width:240px;z-index:20;transition:.2s}.side.open{left:0}.burger{display:block}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.content{padding:20px 16px 60px}.top{padding:0 16px}}
@@ -66,15 +67,15 @@
 <div class="f full" id="eUrlWrap"><label>…or a link instead of a file</label><input id="eUrl" type="url" placeholder="https://…"><small>Use either a file or a link, not both.</small></div>
 </div><div class="acts"><button class="btn" type="button" id="ePublish">Publish</button><button class="btn alt" type="submit" id="eDraft">Save as draft</button></div></form></div></section>
 
-<section class="view" id="v-music"><div class="h"><div><h1>Background music</h1><p>Choose the song that plays on the public website and set how loud it is.</p></div></div>
-<div class="card"><form id="mForm"><div class="grid">
-<div class="f full"><label>Current song</label><div id="mCur" style="color:var(--muted)">No song uploaded yet.</div><audio id="mPrev" controls style="width:100%;margin-top:6px;display:none"></audio></div>
-<div class="f full"><label>Upload a song (MP3, M4A, WAV or OGG, max 25 MB)</label><input id="mFile" type="file" accept="audio/*"><small>Uploading a new song replaces the old one. Only use music you have the right to play publicly.</small></div>
-<div class="f full"><label>Song title (shown when visitors hover the music button)</label><input id="mTitle" placeholder="e.g. Campus theme"></div>
-<div class="f full"><label>Volume: <b id="mVolOut">30</b>%</label><input id="mVol" type="range" min="0" max="100" value="30"><small>Background music works best at 15–40%. Move the slider to hear it in the preview above.</small></div>
-<div class="f full"><label style="display:flex;gap:8px;align-items:center"><input id="mOn" type="checkbox" style="width:auto"> Play this music on the public website</label></div>
-</div><div class="acts"><button class="btn" id="mSave" type="submit">Save music settings</button><button class="btn alt" type="button" id="mRemove">Remove song</button></div></form></div>
-<div class="note">Browsers do not allow sound to start by itself. On the public site the music starts after the visitor's first click or tap, and there is a small <b>Play / Pause music</b> button at the bottom-left so anyone can stop it.</div></section>
+<section class="view" id="v-music"><div class="h"><div><h1>Background music</h1><p>Upload up to 10 songs. They play one after another on the public website and start again from the first song after the last one.</p></div></div>
+<div class="card"><h3>Playlist <span id="mCount" style="font:400 14px var(--sans);color:var(--muted)"></span></h3><div id="mList"></div>
+<div class="f full" style="margin-top:14px"><label>Add songs (MP3, M4A, WAV or OGG · max 25 MB each · select several files at once)</label><input id="mFile" type="file" accept="audio/*" multiple><small>The album cover, title and artist are read automatically from each song file. If a song has no cover inside it, the site tries to look one up online; you can also pick your own with the “Cover” button. Only use music you have the right to play publicly.</small></div>
+<div class="acts"><button class="btn" type="button" id="mAdd">Upload selected songs</button></div><div id="mProg" style="margin-top:10px;font-size:14px;color:var(--muted)"></div></div>
+<div class="card"><h3>Player settings</h3><form id="mForm"><div class="grid">
+<div class="f full"><label>Volume: <b id="mVolOut">30</b>%</label><input id="mVol" type="range" min="0" max="100" value="30"><small>Background music works best at 15–40%.</small></div>
+<div class="f full"><label style="display:flex;gap:8px;align-items:center"><input id="mOn" type="checkbox" style="width:auto"> Play this playlist on the public website</label></div>
+</div><div class="acts"><button class="btn" id="mSave" type="submit">Save player settings</button></div></form></div>
+<div class="note">Browsers do not allow sound to start by itself. On the public site the music starts after the visitor's first click or tap. The small player at the bottom-left shows the album cover and song name, with play / pause, previous, next and minimise buttons.</div></section>
 
 <section class="view" id="v-notices"><div class="h"><div><h1>Notices</h1><p>Short announcements shown on the home page and the Notices page.</p></div></div>
 <div class="card"><h3>Post a notice</h3><form id="nForm"><input type="hidden" id="nId"><div class="grid"><div class="f full"><label>Title *</label><input id="nTitle" required></div><div class="f"><label>Category</label><select id="nCat"><option>General</option><option>Academics</option><option>Examinations</option></select></div><div class="f"><label>Expiry date (optional)</label><input id="nExp" type="date"></div><div class="f full"><label>Notice *</label><textarea id="nBody" required></textarea></div><div class="f"><label>Image or PDF (max 15 MB)</label><input id="nFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></div><div class="f"><label>…or a link</label><input id="nUrl" type="url" placeholder="https://…"></div></div><div class="acts"><button class="btn" id="nSave" type="submit">Publish notice</button><button class="btn alt" type="button" id="nClear">Clear</button></div><small id="nNote" style="color:var(--muted)"></small></form></div>
@@ -85,6 +86,7 @@
 <script type="module">
 import { supabase, isConfigured, configMessage, escapeHtml as esc } from './src/supabase-client.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './src/supabase-config.js';
+import { readAudioMeta, lookupArtwork, titleFromFilename } from './src/audio-meta.js';
 const $=id=>document.getElementById(id);
 const TYPES=[['notes','Notes'],['pyq','Previous year paper'],['question_bank','Question bank'],['practice_sheet','Practice sheet'],['random_exercise','Random exercise'],['lecture','Lecture'],['syllabus','Syllabus'],['tips','Important tip']];
 const TL=Object.fromEntries(TYPES);
@@ -160,7 +162,7 @@ function renderAll(){renderOverview();renderSubjects();renderSyllabus();renderTi
 
 /* ---------- shared table pieces ---------- */
 function appliesTo(r){const s=subj(r.subject_id);return s?`<strong>${esc(s.name)}</strong><small>${esc(bn(r.branch_id))} · Year ${s.year_of_study} · Sem ${s.semester}</small>`:`<strong>${esc(bn(r.branch_id))}</strong><small>${r.year_of_study?'Year '+r.year_of_study:'All years'}${r.semester?' · Sem '+r.semester:''} · general</small>`}
-function actions(r){return `<div class="acts2"><button class="mini" data-act="edit" data-id="${r.id}">Edit</button>${r.status==='published'?`<button class="mini" data-act="unpublish" data-id="${r.id}">Unpublish</button>`:`<button class="mini" data-act="publish" data-id="${r.id}">Publish</button>`}<button class="mini red" data-act="delete" data-id="${r.id}">Delete</button></div>`}
+function actions(r){return `<div class="acts2">${r.storage_path||r.external_url?`<button class="mini" data-act="view" data-id="${r.id}">View</button>`:''}${r.storage_path?`<button class="mini" data-act="download" data-id="${r.id}">Download</button>`:''}<button class="mini" data-act="edit" data-id="${r.id}">Edit</button>${r.status==='published'?`<button class="mini" data-act="unpublish" data-id="${r.id}">Unpublish</button>`:`<button class="mini" data-act="publish" data-id="${r.id}">Publish</button>`}<button class="mini red" data-act="delete" data-id="${r.id}">Delete</button></div>`}
 const pill=r=>`<span class="pill ${stCls(r.status)}">${stLabel(r.status)}</span>`;
 const fileNote=r=>r.storage_path?'File uploaded':r.external_url?'Link':'';
 
@@ -206,7 +208,7 @@ async function deleteSubject(id,btn){
  const s=subj(id),n=res.filter(r=>r.subject_id===id).length;
  if(n){toast(`Cannot delete: ${n} item(s) are inside this subject. Delete or move them first.`);return}
  if(!confirm(`Delete the subject “${s.name}”?`))return;btn.disabled=true;
- const {error}=await supabase.from('subjects').delete().eq('id',id);if(error){toast('Could not delete: '+error.message);btn.disabled=false;return}toast('Subject deleted.');await loadAll();
+ const {data:gone,error}=await supabase.from('subjects').delete().eq('id',id).select('id');if(error){toast('Could not delete: '+error.message);btn.disabled=false;return}if(!gone||!gone.length){toast('Nothing was deleted. Make sure migration 010 has been run.');btn.disabled=false;return}toast('Subject deleted.');await loadAll();
 }
 
 /* ---------- editor (one form for every upload) ---------- */
@@ -279,53 +281,130 @@ $('eForm').addEventListener('submit',e=>{e.preventDefault();saveEditor('pending'
 async function rowAction(btn){
  const r=res.find(x=>x.id===btn.dataset.id);if(!r)return;const a=btn.dataset.act;
  if(a==='edit'){editResource(r);return}
+ if(a==='view'||a==='download'){
+  if(r.external_url){window.open(r.external_url,'_blank','noopener');return}
+  if(!r.storage_path){toast('No file is attached.');return}
+  const w=a==='view'?window.open('','_blank'):null;
+  const fn=((r.title||'file').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,90)||'file')+'.'+((r.storage_path.split('.').pop())||'pdf');
+  const {data,error}=await supabase.storage.from(BUCKET).createSignedUrl(r.storage_path,600,a==='download'?{download:fn}:undefined);
+  if(error||!data?.signedUrl){if(w)w.close();toast('Could not open the file: '+(error?.message||'unknown error')+'. Run migration 010 in Supabase if you have not.');return}
+  if(a==='download'){const l=document.createElement('a');l.href=data.signedUrl;l.download=fn;document.body.appendChild(l);l.click();l.remove()}
+  else if(w){w.opener=null;w.location.href=data.signedUrl}else location.href=data.signedUrl;
+  return}
  if(a==='publish'||a==='unpublish'){const st=a==='publish'?'published':'pending';const {error}=await supabase.from('resources').update({status:st,verified_by:st==='published'?me.id:null}).eq('id',r.id);if(error){toast(error.message);return}toast(a==='publish'?'Published.':'Unpublished (saved as draft).');await loadAll();return}
  if(a==='delete'){
   if(!confirm(`Permanently delete “${r.title}”? This cannot be undone.`))return;btn.disabled=true;
-  const {error}=await supabase.from('resources').delete().eq('id',r.id);if(error){toast('Could not delete: '+error.message);btn.disabled=false;return}
+  const {data:gone,error}=await supabase.from('resources').delete().eq('id',r.id).select('id');
+  if(error){toast('Could not delete: '+error.message);btn.disabled=false;return}
+  if(!gone||!gone.length){toast('Nothing was deleted. Sign in again as an administrator and make sure migration 010 has been run.');btn.disabled=false;return}
   if(r.storage_path){const {error:fe}=await supabase.storage.from(BUCKET).remove([r.storage_path]);if(fe)toast('Deleted, but the stored file could not be removed.');else toast('Deleted.')}else toast('Deleted.');
   await loadAll();
  }
 }
 
-/* ---------- background music ---------- */
-const MB='campus-media';
+/* ---------- background music (playlist) ---------- */
+const MB='campus-media',MAXSONGS=10,MAXBYTES=25*1024*1024;
+const NOTE_SVG="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#17397a"/><path d="M26 44V20l20-5v24" fill="none" stroke="#d99a1b" stroke-width="3.5" stroke-linejoin="round"/><circle cx="21" cy="44" r="5.5" fill="#d99a1b"/><circle cx="41" cy="39" r="5.5" fill="#d99a1b"/></svg>');
+const MIME={mp3:'audio/mpeg',m4a:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',flac:'audio/flac',webm:'audio/webm'};
+const extOf=n=>(n.split('.').pop()||'').toLowerCase();
+const isAudio=f=>f.type.startsWith('audio/')||!!MIME[extOf(f.name)];
+const rid=()=>(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)).slice(0,8);
+const tracks=()=>Array.isArray(bgm?.tracks)?bgm.tracks:(bgm?.url?[{id:'legacy',title:bgm.title||'Background music',artist:'',album:'',url:bgm.url,path:bgm.path||null,cover_url:null,cover_path:null}]:[]);
+const mAud=new Audio();let mPlaying=null;
+mAud.addEventListener('ended',()=>{mPlaying=null;renderMusic()});
 function renderMusic(){
- $('mVol').value=Math.round((bgm?.volume??0.3)*100);$('mVolOut').textContent=$('mVol').value;$('mOn').checked=!!bgm?.enabled;$('mTitle').value=bgm?.title||'';
- const has=!!bgm?.url;$('mCur').textContent=has?(bgm.title||'Song uploaded'):'No song uploaded yet.';
- $('mPrev').style.display=has?'block':'none';if(has&&$('mPrev').getAttribute('src')!==bgm.url)$('mPrev').src=bgm.url;$('mPrev').volume=Number($('mVol').value)/100;
+ const t=tracks();
+ $('mVol').value=Math.round((bgm?.volume??0.3)*100);$('mVolOut').textContent=$('mVol').value;$('mOn').checked=!!bgm?.enabled;
+ $('mCount').textContent=`(${t.length} of ${MAXSONGS} songs)`;
+ $('mList').innerHTML=t.length?t.map((x,i)=>`<div class="trk" data-i="${i}"><span class="n">${i+1}</span><img src="${esc(x.cover_url||NOTE_SVG)}" alt="Cover" onerror="this.onerror=null;this.src='${NOTE_SVG}'"><div class="ti"><input data-f="title" value="${esc(x.title||'')}" placeholder="Song title"><input data-f="artist" value="${esc(x.artist||'')}" placeholder="Artist"><small>${esc(x.album||'')}</small></div><div class="acts2"><button type="button" class="mini" data-m="play">${mPlaying===x.url?'⏸ Stop':'▶ Preview'}</button><button type="button" class="mini" data-m="up"${i===0?' disabled':''}>↑</button><button type="button" class="mini" data-m="down"${i===t.length-1?' disabled':''}>↓</button><button type="button" class="mini" data-m="cover">Cover</button><button type="button" class="mini red" data-m="del">Remove</button></div></div>`).join(''):'<div class="empty" style="padding:14px">No songs yet. Choose one or more audio files below.</div>';
+ $('mAdd').disabled=t.length>=MAXSONGS;
 }
-$('mVol').addEventListener('input',()=>{$('mVolOut').textContent=$('mVol').value;$('mPrev').volume=Number($('mVol').value)/100});
-async function saveMusic(v,newPath,oldPath){
- const {error}=await supabase.from('site_settings').upsert({key:'bgm',value:v,updated_at:new Date().toISOString()});
- if(error){if(newPath)await supabase.storage.from(MB).remove([newPath]);throw new Error(error.message)}
- if(oldPath&&oldPath!==v.path)await supabase.storage.from(MB).remove([oldPath]);
+$('mVol').addEventListener('input',()=>{$('mVolOut').textContent=$('mVol').value;mAud.volume=Number($('mVol').value)/100});
+async function persistMusic(next,removePaths=[]){
+ const {error}=await supabase.from('site_settings').upsert({key:'bgm',value:next,updated_at:new Date().toISOString()});
+ if(error)throw new Error(error.message);
+ bgm=next;
+ const rm=removePaths.filter(Boolean);if(rm.length)await supabase.storage.from(MB).remove(rm);
+ renderMusic();
 }
-$('mForm').addEventListener('submit',async e=>{
- e.preventDefault();const file=$('mFile').files[0];
- if(file&&(!file.type.startsWith('audio/')||file.size>25*1024*1024)){toast('Choose an audio file (MP3, M4A, WAV or OGG) up to 25 MB.');return}
- if($('mOn').checked&&!file&&!bgm?.url){toast('Upload a song first.');return}
- $('mSave').disabled=true;let np=null;
+const mkState=(list,over={})=>({enabled:bgm?.enabled??false,volume:bgm?.volume??0.3,...over,tracks:list});
+async function uploadCover(blob,type){
+ const ext=type==='image/png'?'png':type==='image/webp'?'webp':'jpg';
+ const path=`bgm/covers/${Date.now()}-${rid()}.${ext}`;
+ const {error}=await supabase.storage.from(MB).upload(path,blob,{upsert:false,contentType:type});
+ if(error)throw new Error('Cover upload failed: '+error.message);
+ return {path,url:supabase.storage.from(MB).getPublicUrl(path).data.publicUrl};
+}
+$('mAdd').addEventListener('click',async()=>{
+ const files=[...$('mFile').files];const cur=tracks();
+ if(!files.length){toast('Choose one or more song files first.');return}
+ const room=MAXSONGS-cur.length;
+ if(files.length>room){toast(room>0?`The playlist holds ${MAXSONGS} songs. You can add ${room} more — select fewer files.`:`The playlist is full (${MAXSONGS} songs). Remove one first.`);return}
+ const bad=files.find(f=>!isAudio(f)||f.size>MAXBYTES);
+ if(bad){toast(`“${bad.name}” is not an audio file or is bigger than 25 MB.`);return}
+ $('mAdd').disabled=true;const added=[],made=[];
  try{
-  const v={...(bgm||{}),enabled:$('mOn').checked,volume:Number($('mVol').value)/100,title:$('mTitle').value.trim()};
-  if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');np=`bgm/${Date.now()}-${safe}`;const {error}=await supabase.storage.from(MB).upload(np,file,{upsert:false,contentType:file.type});if(error)throw new Error('Upload failed: '+error.message);v.path=np;v.url=supabase.storage.from(MB).getPublicUrl(np).data.publicUrl}
-  await saveMusic(v,np,file?bgm?.path:null);$('mFile').value='';toast('Music settings saved. They are live on the public site.');await loadAll();
- }catch(err){toast('Not saved: '+err.message)}finally{$('mSave').disabled=false}
+  for(let k=0;k<files.length;k++){
+   const f=files[k];$('mProg').textContent=`Song ${k+1} of ${files.length}: reading “${f.name}”…`;
+   const meta=await readAudioMeta(f);
+   const t={id:rid(),title:meta.title||titleFromFilename(f.name),artist:meta.artist||'',album:meta.album||'',url:'',path:'',cover_url:null,cover_path:null};
+   $('mProg').textContent=`Song ${k+1} of ${files.length}: uploading “${t.title}”…`;
+   const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');t.path=`bgm/${Date.now()}-${rid()}-${safe}`;
+   const up=await supabase.storage.from(MB).upload(t.path,f,{upsert:false,contentType:MIME[extOf(f.name)]||f.type});
+   if(up.error)throw new Error(`Upload of “${f.name}” failed: `+up.error.message);
+   made.push(t.path);t.url=supabase.storage.from(MB).getPublicUrl(t.path).data.publicUrl;
+   if(meta.cover){try{const c=await uploadCover(meta.cover,meta.cover.type);t.cover_path=c.path;t.cover_url=c.url;made.push(c.path)}catch(e){}}
+   if(!t.cover_url){$('mProg').textContent=`Song ${k+1} of ${files.length}: looking for the album cover online…`;const l=await lookupArtwork(t.title,t.artist);if(l){t.cover_url=l.cover_url;if(!meta.title&&l.title)t.title=l.title;if(!t.artist&&l.artist)t.artist=l.artist;if(!t.album&&l.album)t.album=l.album}}
+   added.push(t);
+  }
+  await persistMusic(mkState([...cur,...added],{enabled:cur.length?(bgm?.enabled??false):true}));
+  $('mFile').value='';$('mProg').textContent='';
+  const noCover=added.filter(t=>!t.cover_url).length;
+  toast(`${added.length} song${added.length===1?'':'s'} added.`+(noCover?` ${noCover} had no cover art — use the “Cover” button to add one.`:'')+(cur.length?'':' Music is switched on for the public site.'));
+ }catch(err){
+  if(made.length)await supabase.storage.from(MB).remove(made);
+  $('mProg').textContent='';toast('Nothing was saved. '+err.message);
+ }finally{$('mAdd').disabled=tracks().length>=MAXSONGS}
 });
-$('mRemove').addEventListener('click',async()=>{
- if(!bgm?.url){toast('There is no song to remove.');return}if(!confirm('Remove the song and stop the music on the website?'))return;
- try{await saveMusic({enabled:false,volume:bgm.volume??0.3,title:'',url:null,path:null},null,bgm.path);$('mPrev').removeAttribute('src');toast('Song removed.');await loadAll()}catch(err){toast('Could not remove: '+err.message)}
+$('mList').addEventListener('change',async e=>{
+ const inp=e.target.closest('input[data-f]');if(!inp)return;const i=Number(inp.closest('.trk').dataset.i);const list=tracks().map(x=>({...x}));
+ list[i][inp.dataset.f]=inp.value.trim();
+ try{await persistMusic(mkState(list));toast('Saved.')}catch(err){toast('Not saved: '+err.message)}
+});
+$('mList').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-m]');if(!b)return;const i=Number(b.closest('.trk').dataset.i);const list=tracks().map(x=>({...x}));const t=list[i];
+ try{
+  if(b.dataset.m==='play'){if(mPlaying===t.url){mAud.pause();mPlaying=null}else{mAud.src=t.url;mAud.volume=Number($('mVol').value)/100;await mAud.play();mPlaying=t.url}renderMusic();return}
+  if(b.dataset.m==='up'||b.dataset.m==='down'){const j=b.dataset.m==='up'?i-1:i+1;if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];await persistMusic(mkState(list));return}
+  if(b.dataset.m==='del'){
+   if(!confirm(`Remove “${t.title||'this song'}” from the playlist?`))return;
+   if(mPlaying===t.url){mAud.pause();mPlaying=null}
+   list.splice(i,1);await persistMusic(mkState(list,{enabled:list.length?bgm?.enabled:false}),[t.path,t.cover_path]);toast('Song removed.');return}
+  if(b.dataset.m==='cover'){
+   const pick=document.createElement('input');pick.type='file';pick.accept='image/jpeg,image/png,image/webp';
+   pick.onchange=async()=>{const f=pick.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){toast('Choose a JPG, PNG or WebP image up to 5 MB.');return}
+    try{toast('Uploading cover…');const c=await uploadCover(f,f.type);const old=t.cover_path;t.cover_path=c.path;t.cover_url=c.url;await persistMusic(mkState(list),[old]);toast('Cover updated.')}catch(err){toast('Not saved: '+err.message)}};
+   pick.click();
+  }
+ }catch(err){toast(err.message||String(err))}
+});
+$('mForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if($('mOn').checked&&!tracks().length){toast('Upload at least one song first.');return}
+ $('mSave').disabled=true;
+ try{await persistMusic(mkState(tracks().map(x=>({...x})),{enabled:$('mOn').checked,volume:Number($('mVol').value)/100}));toast('Player settings saved. They are live on the public site.')}
+ catch(err){toast('Not saved: '+err.message)}finally{$('mSave').disabled=false}
 });
 
 /* ---------- notices ---------- */
 const NB='campus-announcements';
-function renderNotices(){$('nRows').innerHTML=notices.map(a=>`<tr><td><strong>${esc(a.title)}</strong><small>${esc((a.body||'').slice(0,90))}</small></td><td>${esc(a.category)}</td><td><span class="pill ${a.status==='published'?'':'d'}">${a.status==='published'?'Published':'Draft'}</span></td><td><div class="acts2"><button class="mini" data-n="edit" data-id="${a.id}">Edit</button><button class="mini" data-n="toggle" data-id="${a.id}">${a.status==='published'?'Unpublish':'Publish'}</button><button class="mini red" data-n="del" data-id="${a.id}">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No notices yet.</td></tr>'}
+function renderNotices(){$('nRows').innerHTML=notices.map(a=>`<tr><td><strong>${esc(a.title)}</strong><small>${esc((a.body||'').slice(0,90))}</small></td><td>${esc(a.category)}</td><td><span class="pill ${a.status==='published'?'':'d'}">${a.status==='published'?'Published':'Draft'}</span></td><td><div class="acts2">${a.attachment_url?`<a class="mini" href="${esc(a.attachment_url)}" target="_blank" rel="noopener">View file</a>`:''}<button class="mini" data-n="edit" data-id="${a.id}">Edit</button><button class="mini" data-n="toggle" data-id="${a.id}">${a.status==='published'?'Unpublish':'Publish'}</button><button class="mini red" data-n="del" data-id="${a.id}">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No notices yet.</td></tr>'}
 function resetNotice(){$('nForm').reset();$('nId').value='';$('nSave').textContent='Publish notice';$('nNote').textContent=''}$('nClear').onclick=resetNotice;
 $('nRows').addEventListener('click',async e=>{
  const b=e.target.closest('[data-n]');if(!b)return;const a=notices.find(x=>x.id===b.dataset.id);if(!a)return;
  if(b.dataset.n==='edit'){$('nId').value=a.id;$('nTitle').value=a.title;$('nBody').value=a.body;$('nCat').value=a.category;$('nExp').value=a.expires_at?a.expires_at.slice(0,10):'';$('nUrl').value=a.attachment_path?'':(a.attachment_url||'');$('nSave').textContent='Save changes';$('nNote').textContent=a.attachment_url?'Has an attachment. Choose a new file or link to replace it.':'';$('nForm').scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.n==='toggle'){const st=a.status==='published'?'draft':'published';const {error}=await supabase.from('announcements').update({status:st,published_at:st==='published'?new Date().toISOString():a.published_at,updated_by:me.id}).eq('id',a.id);if(error){toast(error.message);return}toast(st==='published'?'Published.':'Unpublished.');await loadAll();return}
- if(b.dataset.n==='del'){if(!confirm(`Delete the notice “${a.title}”?`))return;const {error}=await supabase.from('announcements').delete().eq('id',a.id);if(error){toast(error.message);return}if(a.attachment_path)await supabase.storage.from(NB).remove([a.attachment_path]);toast('Notice deleted.');await loadAll()}
+ if(b.dataset.n==='del'){if(!confirm(`Delete the notice “${a.title}”?`))return;const {data:gone,error}=await supabase.from('announcements').delete().eq('id',a.id).select('id');if(error){toast(error.message);return}if(!gone||!gone.length){toast('Nothing was deleted. Make sure migration 010 has been run.');return}if(a.attachment_path)await supabase.storage.from(NB).remove([a.attachment_path]);toast('Notice deleted.');await loadAll()}
 });
 $('nForm').addEventListener('submit',async e=>{
  e.preventDefault();const id=$('nId').value,old=id?notices.find(x=>x.id===id):null,file=$('nFile').files[0],url=$('nUrl').value.trim();

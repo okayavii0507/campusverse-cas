@@ -42,15 +42,24 @@ section.block{padding:46px 0}section.block.alt{background:var(--soft);border-top
 .scard{display:flex;align-items:center;gap:16px;border:1px solid var(--line);padding:14px 16px;margin-bottom:10px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}.scard:hover{border-color:var(--navy);box-shadow:0 4px 14px #0f2a5c14;text-decoration:none}.scard .code{flex:0 0 86px;font-weight:700;color:var(--blue);font-size:14px}.scard b{font:600 17px var(--serif);color:var(--navy);display:block}.scard small{color:var(--muted);font-size:14px}.scard .go{margin-left:auto;color:var(--blue);font-weight:600;font-size:14px;white-space:nowrap}
 .tag{display:inline-block;background:#fdf3dc;color:#7a5400;font-size:12px;font-weight:700;padding:1px 8px;border-radius:2px;margin-left:6px}
 .rgroup{margin-bottom:26px}.rgroup>h3{font:700 20px var(--serif);color:var(--navy);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}.rgroup>h3 small{font:400 14px var(--sans);color:var(--muted);margin-left:8px}
-.rrow{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #e9edf4}.ext{flex:0 0 46px;height:38px;background:#e8eefb;color:var(--navy);font-weight:700;font-size:12px;display:grid;place-items:center;border-radius:2px}.rrow b{display:block;font-weight:600}.rrow small{color:var(--muted);font-size:14px}.open{margin-left:auto;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;padding:7px 14px;border-radius:3px;white-space:nowrap}.open:hover{background:var(--navy);color:#fff}
+.rrow{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #e9edf4}.ext{flex:0 0 46px;height:38px;background:#e8eefb;color:var(--navy);font-weight:700;font-size:12px;display:grid;place-items:center;border-radius:2px}.rrow b{display:block;font-weight:600}.rrow small{color:var(--muted);font-size:14px}.racts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.open{border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;padding:7px 14px;border-radius:3px;white-space:nowrap}.open:hover{background:var(--navy);color:#fff}
 details.tip{border:1px solid var(--line);border-left:4px solid var(--gold);background:#fff;margin-bottom:10px}details.tip summary{padding:13px 16px;font-weight:600;cursor:pointer;color:var(--navy)}details.tip summary small{color:var(--muted);font-weight:400;margin-left:8px}details.tip .tb{padding:2px 16px 16px;white-space:pre-line}details.tip .open{margin:10px 0 0;display:inline-block}
 .notice{border:1px solid var(--line);padding:16px 18px;margin-bottom:14px}.notice h3{font:700 19px var(--serif);color:var(--navy);margin:0 0 4px}.notice time{font-size:13px;color:var(--muted)}.notice p{white-space:pre-line;margin:8px 0}.notice img{max-width:100%;max-height:340px;display:block;margin:10px 0;border:1px solid var(--line)}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.pills button{border:1px solid #b8c3d8;background:#fff;border-radius:20px;padding:6px 15px;font-weight:600;color:var(--muted)}.pills button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .warn{background:#fff7e0;border:1px solid #ecd28a;padding:12px 16px;margin:20px 0;color:#6a4b00}
-.bgm{position:fixed;left:16px;bottom:16px;z-index:50;background:var(--navy);color:#fff;border:0;border-bottom:3px solid var(--gold);padding:9px 15px;font-weight:600;font-size:14px;border-radius:3px;box-shadow:0 4px 14px #0004}.bgm:hover{background:var(--blue)}
+.open.solid{background:var(--navy);color:#fff}.open.solid:hover{background:var(--blue)}.open:disabled{opacity:.6;cursor:wait}
+.att{border:1px solid var(--line);background:var(--soft);padding:12px 14px;margin:10px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.att .ext{background:#fde8e6;color:#b42318}.att b{font-weight:600}.att .racts{margin-left:auto}
+.att.pdfprev{display:block}.pdfframe{width:100%;height:560px;border:1px solid var(--line);margin-top:10px;background:#fff}
+.mp{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);border-radius:4px;padding:8px 10px 8px 8px;box-shadow:0 6px 20px #0006;width:min(340px,calc(100vw - 32px))}
+.mp .cover{width:54px;height:54px;flex:0 0 54px;object-fit:cover;border-radius:3px;background:#17397a;display:block}
+.mp .mi{min-width:0;flex:1}.mp .mt{font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp .ma{font-size:12px;color:#c9d4ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp .mn{font-size:11px;color:#f0c568;margin-top:1px}
+.mp .ctl{display:flex;align-items:center;gap:2px}.mp button{background:none;border:0;color:#fff;font-size:17px;line-height:1;padding:6px 7px;border-radius:3px}.mp button:hover{background:#ffffff22}.mp button.pp{font-size:20px;background:var(--gold);color:#1c1500;width:36px;height:36px;border-radius:50%;padding:0}.mp button.pp:hover{background:#f0b63a}
+.mp.min{width:auto;padding:6px}.mp.min .mi,.mp.min .ctl button:not(.pp):not(.mm){display:none}.mp.min .cover{width:40px;height:40px;flex-basis:40px}.mp.min .pp{width:34px;height:34px}
+.mp .mm{font-size:14px;opacity:.8}
+@media(max-width:700px){.mp{left:10px;bottom:10px}}
 footer{background:var(--navy2);color:#b9c6e0;padding:36px 0 22px;margin-top:0;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}footer b{color:#fff;font:700 18px var(--serif);display:block;margin-bottom:6px}footer a{color:#dbe5fa;display:block;margin:4px 0}footer .fine{width:100%;border-top:1px solid #ffffff22;padding-top:14px;font-size:13px;color:#93a3c4}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:36px}.quick{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}.lib{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:700px){.wrap{padding:0 16px}.util span:first-child{display:none}.util .wrap{justify-content:flex-end}.menu{display:block}nav.main{display:none}nav.main.open{display:block}nav.main .wrap{flex-direction:column;padding:0}.title b{font-size:21px}.title span{display:none}.crest{width:44px;height:44px;flex-basis:44px;font-size:20px}.quick{grid-template-columns:1fr}.scard{flex-wrap:wrap}.scard .code{flex-basis:100%}.rrow{flex-wrap:wrap}.open{margin-left:60px}.list li{flex-direction:column;gap:2px}.lib{padding:20px 16px 40px}}
+@media(max-width:700px){.wrap{padding:0 16px}.util span:first-child{display:none}.util .wrap{justify-content:flex-end}.menu{display:block}nav.main{display:none}nav.main.open{display:block}nav.main .wrap{flex-direction:column;padding:0}.title b{font-size:21px}.title span{display:none}.crest{width:44px;height:44px;flex-basis:44px;font-size:20px}.quick{grid-template-columns:1fr}.scard{flex-wrap:wrap}.scard .code{flex-basis:100%}.rrow{flex-wrap:wrap}.racts{margin-left:60px}.list li{flex-direction:column;gap:2px}.lib{padding:20px 16px 40px}}
 </style></head>
 <body>
 <div class="util"><div class="wrap"><span>Centre for Advanced Studies, Lucknow</span><span><a href="#notices">Notices</a><a href="admin.html">Admin</a></span></div></div>
@@ -61,6 +70,7 @@ footer{background:var(--navy2);color:#b9c6e0;padding:36px 0 22px;margin-top:0;fo
 
 <script type="module">
 import { supabase, isConfigured, configMessage, escapeHtml as esc } from './src/supabase-client.js';
+import { STORAGE_BUCKET } from './src/supabase-config.js';
 const $=id=>document.getElementById(id);
 const SHORT={'CSE':'CSE','CSE-AIML':'CSE (AI & ML)','MME':'Mechanical & Mechatronics','EE-VLSI':'Electronics, VLSI & Technology'};
 const TYPE={notes:'Notes',pyq:'Previous year papers',question_bank:'Question banks',practice_sheet:'Practice sheets',random_exercise:'Random exercises',lecture:'Lectures',syllabus:'Syllabus',tips:'Important tips'};
@@ -98,17 +108,44 @@ async function load(){
 }
 
 /* ---------- file opening ---------- */
-async function openResource(id){
+const fileExt=r=>((r.storage_path||'').split('.').pop()||'').toLowerCase();
+const viewable=r=>['pdf','jpg','jpeg','png','webp'].includes(fileExt(r));
+function dlName(r){const base=(r.title||'download').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,90)||'download';const e=fileExt(r);return e?`${base}.${e}`:base}
+async function fileUrl(r,download){
+ let firstErr=null;
+ // 1) Signed link straight from storage (no Edge Function needed).
+ try{
+  const {data,error}=await supabase.storage.from(STORAGE_BUCKET).createSignedUrl(r.storage_path,600,download?{download:dlName(r)}:undefined);
+  if(!error&&data?.signedUrl)return data.signedUrl;
+  firstErr=error;
+ }catch(e){firstErr=e}
+ // 2) Fallback: the old Edge Function, if it happens to be working.
+ try{
+  const {data,error}=await supabase.functions.invoke('resource-download',{body:{resource_id:r.id}});
+  if(error)throw error;
+  const u=data?.signed_url||data?.url;
+  if(u)return download?u+(u.includes('?')?'&':'?')+'download='+encodeURIComponent(dlName(r)):u;
+ }catch(e){}
+ throw new Error((firstErr&&firstErr.message)||'The file is not available right now.');
+}
+async function openResource(id,mode){
  const r=S.res.find(x=>x.id===id);if(!r)return;
  if(r.external_url){window.open(r.external_url,'_blank','noopener');return;}
  if(!r.storage_path){alert('No file is attached to this item.');return;}
- try{const {data,error}=await supabase.functions.invoke('resource-download',{body:{resource_id:id}});if(error)throw error;const u=data?.signed_url||data?.url;if(!u)throw new Error(data?.error||'Download service unavailable.');window.open(u,'_blank','noopener');}
- catch(e){alert('Could not open the file: '+(e.message||e));}
+ const download=mode==='download';
+ // open the tab immediately (inside the click) so pop-up blockers allow it
+ const w=download?null:window.open('','_blank');
+ try{
+  const u=await fileUrl(r,download);
+  if(download){const a=document.createElement('a');a.href=u;a.download=dlName(r);a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+  else if(w){w.opener=null;w.location.href=u}
+  else location.href=u;
+ }catch(e){if(w)w.close();alert('Could not open the file. '+(e.message||e)+'\n\nIf this keeps happening, tell the administrator to run migration 010 in Supabase.');}
 }
 const ext=r=>r.external_url?'LINK':((r.storage_path||'').split('.').pop().toUpperCase().slice(0,4)||'FILE');
 function rrow(r,withSubject=true){
  const sub=subj(r.subject_id);const meta=[ONE[r.resource_type],withSubject&&sub?sub.name:'',r.description].filter(Boolean).join(' · ');
- return `<div class="rrow"><span class="ext">${esc(ext(r))}</span><div><b>${esc(r.title)}</b><small>${esc(meta)}</small></div><button class="open" data-open="${r.id}">${r.external_url?'Open link':'Download'}</button></div>`;
+ return `<div class="rrow"><span class="ext">${esc(ext(r))}</span><div><b>${esc(r.title)}</b><small>${esc(meta)}</small></div><div class="racts">${r.external_url?`<button class="open solid" data-open="${r.id}">Open link</button>`:`${viewable(r)?`<button class="open" data-open="${r.id}">View</button>`:''}<button class="open solid" data-dl="${r.id}">Download</button>`}</div></div>`;
 }
 function tipCard(r){
  const sub=subj(r.subject_id);
@@ -187,8 +224,19 @@ function tips(){
  const rows=S.res.filter(r=>r.resource_type==='tips'&&(!S.tipBranch||r.branch_id===S.tipBranch));
  return head('Important tips','Short guides on how to study, prepare and score better.')+`<div class="wrap" style="padding:26px 24px 60px"><div class="pills" id="tipBranch"><button data-v="" class="${!S.tipBranch?'on':''}">All branches</button>${S.branches.map(b=>`<button data-v="${b.id}" class="${S.tipBranch===b.id?'on':''}">${esc(SHORT[b.code]||b.name)}</button>`).join('')}</div>${rows.length?rows.map(tipCard).join(''):'<div class="empty">No tips have been published yet.</div>'}</div>`;
 }
+const isPdf=u=>/\.pdf(\?|$)/i.test(u||'');
+const isImg=u=>/\.(jpe?g|png|webp)(\?|$)/i.test(u||'');
+const isHosted=u=>/\/storage\/v1\/object\/public\//.test(u||'');
+const dlUrl=(u,name)=>u+(u.includes('?')?'&':'?')+'download='+encodeURIComponent(name);
+const safeName=(t,e)=>((t||'notice').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'notice')+'.'+e;
+function attachment(a){
+ const u=a.attachment_url;if(!u)return '';
+ if(isPdf(u))return `<div class="att"><span class="ext">PDF</span><div><b>${esc(a.title)}</b><br><small style="color:var(--muted)">PDF attachment</small></div><div class="racts"><button class="open" data-pdfprev="${esc(u)}">Preview</button><a class="open" href="${esc(u)}" target="_blank" rel="noopener">View</a><a class="open solid" href="${esc(isHosted(u)?dlUrl(u,safeName(a.title,'pdf')):u)}" ${isHosted(u)?'':'target="_blank" rel="noopener"'}>Download</a></div></div>`;
+ if(isImg(u)){const e=(u.split('?')[0].split('.').pop()||'jpg').toLowerCase();return `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Notice attachment"></a><div class="racts" style="margin:0 0 6px"><a class="open" href="${esc(u)}" target="_blank" rel="noopener">View</a>${isHosted(u)?`<a class="open solid" href="${esc(dlUrl(u,safeName(a.title,e)))}">Download</a>`:''}</div>`}
+ return `<div class="att"><span class="ext">LINK</span><div><b>Attached link</b></div><div class="racts"><a class="open solid" href="${esc(u)}" target="_blank" rel="noopener">Open ↗</a></div></div>`;
+}
 function notices(){
- return head('Notices','Announcements from the administrators.')+`<div class="wrap" style="padding:26px 24px 60px">${S.notices.length?S.notices.map(a=>{const img=a.attachment_url&&/\.(jpe?g|png|webp)(\?|$)/i.test(a.attachment_url);return `<article class="notice"><h3>${esc(a.title)}</h3><time>${fmt(a.published_at)} · ${esc(a.category)}</time><p>${esc(a.body)}</p>${a.attachment_url?(img?`<a href="${esc(a.attachment_url)}" target="_blank" rel="noopener"><img src="${esc(a.attachment_url)}" alt="Notice attachment"></a>`:`<a href="${esc(a.attachment_url)}" target="_blank" rel="noopener">Open attachment ↗</a>`):''}</article>`}).join(''):'<div class="empty">No notices right now.</div>'}</div>`;
+ return head('Notices','Announcements from the administrators.')+`<div class="wrap" style="padding:26px 24px 60px">${S.notices.length?S.notices.map(a=>`<article class="notice"><h3>${esc(a.title)}</h3><time>${fmt(a.published_at)} · ${esc(a.category)}</time><p>${esc(a.body)}</p>${attachment(a)}</article>`).join(''):'<div class="empty">No notices right now.</div>'}</div>`;
 }
 
 /* ---------- router ---------- */
@@ -204,7 +252,9 @@ function route(){
 function go(page,patch){if(page==='library'){S.lib={type:'',branch:'',year:'',sem:'',q:'',...patch};}if(location.hash==='#'+page)route();else location.hash='#'+page;}
 
 document.addEventListener('click',e=>{
- const o=e.target.closest('[data-open]');if(o){e.preventDefault();openResource(o.dataset.open);return;}
+ const dl=e.target.closest('[data-dl]');if(dl){e.preventDefault();openResource(dl.dataset.dl,'download');return;}
+ const o=e.target.closest('[data-open]');if(o){e.preventDefault();openResource(o.dataset.open,'view');return;}
+ const pv=e.target.closest('[data-pdfprev]');if(pv){e.preventDefault();const box=pv.closest('.att');let f=box.querySelector('iframe');if(f){f.remove();pv.textContent='Preview'}else{f=document.createElement('iframe');f.className='pdfframe';f.src=pv.dataset.pdfprev;f.title='PDF preview';box.appendChild(f);box.classList.add('pdfprev');pv.textContent='Hide preview'}return;}
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,{type:g.dataset.type||'',branch:g.dataset.branch||'',year:g.dataset.year||''});return;}
  const t=e.target.closest('[data-tab]');if(t){S.lib.type=t.dataset.tab;libOut();return;}
  const sb=e.target.closest('#sylBranch button');if(sb){S.syl.branch=sb.dataset.v;route();return;}
@@ -219,16 +269,44 @@ document.addEventListener('submit',e=>{if(e.target.id==='finder'){e.preventDefau
 $('menuBtn').addEventListener('click',()=>$('mainNav').classList.toggle('open'));
 window.addEventListener('hashchange',route);
 $('app').innerHTML='<div class="wrap" style="padding:60px 24px"><div class="empty">Loading…</div></div>';
+const NOTE_SVG="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#17397a"/><path d="M26 44V20l20-5v24" fill="none" stroke="#d99a1b" stroke-width="3.5" stroke-linejoin="round"/><circle cx="21" cy="44" r="5.5" fill="#d99a1b"/><circle cx="41" cy="39" r="5.5" fill="#d99a1b"/></svg>');
+function tracksOf(c){
+ if(!c)return [];
+ if(Array.isArray(c.tracks))return c.tracks.filter(t=>t&&t.url);
+ return c.url?[{title:c.title||'Background music',url:c.url}]:[]; // older single-song setting
+}
 function initMusic(){
- const c=S.bgm;if(!c||!c.enabled||!c.url)return;
+ const c=S.bgm;const tracks=tracksOf(c);if(!c||!c.enabled||!tracks.length)return;
  let muted=false;try{muted=localStorage.getItem('cv-bgm-muted')==='1'}catch(e){}
- const a=new Audio(c.url);a.loop=true;a.preload='auto';a.volume=Math.min(1,Math.max(0,Number(c.volume)||0.3));
- const btn=document.createElement('button');btn.className='bgm';btn.id='bgmBtn';document.body.appendChild(btn);
- const paint=()=>{btn.textContent=a.paused?'♪ Play music':'♪ Pause music';btn.title=c.title||'Background music';btn.setAttribute('aria-label',btn.textContent)};
+ let min=false;try{min=localStorage.getItem('cv-bgm-min')==='1'}catch(e){}
+ let i=0,fails=0;
+ const a=new Audio();a.preload='auto';a.volume=Math.min(1,Math.max(0,Number(c.volume)||0.3));
+ const box=document.createElement('div');box.className='mp'+(min?' min':'');box.id='bgmBox';
+ box.innerHTML=`<img class="cover" alt="Album cover"><div class="mi"><div class="mt"></div><div class="ma"></div><div class="mn"></div></div><div class="ctl"><button class="pv" title="Previous song" aria-label="Previous song">⏮</button><button class="pp" title="Play / pause" aria-label="Play or pause music">▶</button><button class="nx" title="Next song" aria-label="Next song">⏭</button><button class="mm" title="Minimise" aria-label="Minimise player">–</button></div>`;
+ document.body.appendChild(box);
+ const q=sel=>box.querySelector(sel);const cover=q('.cover');
+ cover.onerror=()=>{if(cover.src!==NOTE_SVG)cover.src=NOTE_SVG};
+ if(tracks.length<2){q('.pv').style.display='none';q('.nx').style.display='none'}
+ const paint=()=>{q('.pp').textContent=a.paused?'▶':'⏸';q('.pp').setAttribute('aria-label',a.paused?'Play music':'Pause music');q('.mm').textContent=box.classList.contains('min')?'+':'–';q('.mm').title=box.classList.contains('min')?'Expand player':'Minimise'};
+ function show(k){
+  const t=tracks[k];cover.src=t.cover_url||NOTE_SVG;
+  q('.mt').textContent=t.title||'Untitled';q('.ma').textContent=[t.artist,t.album].filter(Boolean).join(' · ');q('.mn').textContent=tracks.length>1?`Song ${k+1} of ${tracks.length}`:'';
+  box.title=[t.title,t.artist].filter(Boolean).join(' — ');
+  if('mediaSession' in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title||'',artist:t.artist||'CampusVerse CAS',album:t.album||'',artwork:t.cover_url?[{src:t.cover_url,sizes:'512x512'}]:[]})}catch(e){}}
+ }
+ function load(k,autoplay){i=(k+tracks.length)%tracks.length;a.src=tracks[i].url;show(i);if(autoplay)a.play().then(paint).catch(paint);else paint()}
  const start=()=>a.play().then(paint).catch(paint);
- a.addEventListener('play',paint);a.addEventListener('pause',paint);paint();
- btn.addEventListener('click',()=>{if(a.paused){try{localStorage.removeItem('cv-bgm-muted')}catch(e){}start()}else{a.pause();try{localStorage.setItem('cv-bgm-muted','1')}catch(e){}}});
- if(!muted){start();const first=e=>{document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);if(e.target.closest&&e.target.closest('#bgmBtn'))return;if(a.paused)start()};document.addEventListener('pointerdown',first);document.addEventListener('keydown',first)}
+ a.addEventListener('play',paint);a.addEventListener('pause',paint);
+ a.addEventListener('playing',()=>{fails=0});
+ a.addEventListener('ended',()=>load(i+1,true)); // after the last song it goes back to the first = endless loop
+ a.addEventListener('error',()=>{if(++fails<tracks.length)load(i+1,true);else paint()}); // skip a broken file, stop only if all fail
+ q('.pp').onclick=()=>{if(a.paused){try{localStorage.removeItem('cv-bgm-muted')}catch(e){}start()}else{a.pause();try{localStorage.setItem('cv-bgm-muted','1')}catch(e){}}};
+ q('.nx').onclick=()=>load(i+1,!a.paused||!muted);
+ q('.pv').onclick=()=>load(a.currentTime>4?i:i-1,!a.paused||!muted);
+ q('.mm').onclick=()=>{box.classList.toggle('min');try{localStorage.setItem('cv-bgm-min',box.classList.contains('min')?'1':'0')}catch(e){}paint()};
+ if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>start());navigator.mediaSession.setActionHandler('pause',()=>a.pause());navigator.mediaSession.setActionHandler('nexttrack',()=>load(i+1,true));navigator.mediaSession.setActionHandler('previoustrack',()=>load(i-1,true))}catch(e){}}
+ load(0,false);
+ if(!muted){start();const first=e=>{document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);if(e.target.closest&&e.target.closest('#bgmBox'))return;if(a.paused)start()};document.addEventListener('pointerdown',first);document.addEventListener('keydown',first)}
 }
 load().then(()=>{route();initMusic()});
 </script>

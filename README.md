@@ -12,6 +12,13 @@ question banks, practice sheets, lectures and important tips**. Only administrat
 - Syllabus can be uploaded per branch and year (first year, second year, …) or per subject.
 - Important tips are optional, text-based, and can be general or attached to a subject.
 - v13.1: admin-controlled background music (Admin → Background music). Run migration 009 once.
+- v13.2: **run migration `010_downloads_and_playlist.sql` once.**
+  - Downloads no longer depend on the Edge Function (it was returning a non-2xx error). Files open/download through a
+    short-lived signed link created directly from storage. Students get **View** and **Download** buttons.
+  - Admin can **View / Download / Delete** every upload; delete now confirms the row was really removed.
+  - Notices: PDFs and images can be uploaded; visitors can **Preview, View and Download** them. Admin can delete notices.
+  - Background music is now a **playlist of up to 10 songs** that loops forever, with a mini player showing the
+    album cover, title and artist (read from the song file; online lookup if the song has no cover).
 
 ## Admin workflow
 1. **Subjects → Create a subject** (name, code, branch, year, semester).
@@ -27,7 +34,8 @@ question banks, practice sheets, lectures and important tips**. Only administrat
 3. Supabase → Authentication → Sign In / Providers → turn **off "Allow new users to sign up"**
    (the site no longer has sign-up; the admin account already exists).
 4. `src/supabase-config.js` already holds the project URL and publishable key.
-5. Keep the `resource-download` Edge Function deployed (unchanged).
+5. The `resource-download` Edge Function is now optional (kept only as a fallback). If you redeploy it, use `supabase functions deploy resource-download --no-verify-jwt`.
+6. Run `supabase/migrations/010_downloads_and_playlist.sql` once in the SQL Editor (after 000 and 009).
 
 ## Notes
 - Existing uploads keep working. Old resource types are unchanged.
