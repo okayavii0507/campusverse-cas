@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a5c"><title>CampusVerse CAS | Admin Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a5c;--navy2:#0a1f47;--blue:#1f4aa8;--gold:#d99a1b;--ink:#1c2533;--muted:#5d6b80;--line:#d8dfeb;--soft:#f2f5fa;--red:#b42318;--green:#13795b;--serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.5 var(--sans)}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--blue)}
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--navy2);color:#c9d4ea;padding:20px 0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;gap:11px;align-items:center;padding:0 20px 18px;border-bottom:1px solid #ffffff22}.crest{width:40px;height:40px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 18px var(--serif);border-bottom:3px solid var(--gold)}.brand b{display:block;color:#fff;font:700 17px var(--serif)}.brand small{font-size:11px;letter-spacing:1px;color:#93a3c4}
+.side nav{padding:14px 10px;display:grid;gap:2px}.side nav button{background:none;border:0;color:#c9d4ea;text-align:left;padding:10px 12px;font-weight:600;font-size:15px;border-left:3px solid transparent}.side nav button:hover{background:#ffffff10}.side nav button.on{background:#ffffff18;color:#fff;border-left-color:var(--gold)}
+.side .foot{margin-top:auto;padding:14px 20px;border-top:1px solid #ffffff22;font-size:13px;color:#93a3c4}.side .foot a,.side .foot button{color:#dbe5fa;background:none;border:0;padding:0;font-size:13px;text-decoration:underline}
+.main{min-width:0}.top{background:#fff;border-bottom:1px solid var(--line);padding:0 30px;height:56px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}.top .crumb{color:var(--muted);font-size:14px}.top .crumb b{color:var(--ink)}.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:3px;padding:5px 10px}
+.content{max-width:1180px;padding:28px 30px 70px}.view{display:none}.view.on{display:block}
+.h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}.h h1{font:700 28px var(--serif);color:var(--navy);margin:0}.h p{margin:4px 0 0;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:18px}.card h3{font:700 18px var(--serif);color:var(--navy);margin:0 0 14px}
+.btn{border:0;background:var(--navy);color:#fff;padding:10px 18px;font-weight:700;border-radius:3px}.btn:hover{background:var(--blue)}.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}.btn.gold{background:var(--gold);color:#1c1500}.btn:disabled{opacity:.6;cursor:wait}
+.mini{border:1px solid var(--line);background:#fff;padding:4px 10px;font-weight:600;font-size:13px;border-radius:3px;color:#33415a}.mini:hover{border-color:var(--navy)}.mini.red{color:var(--red);border-color:#f0bcb7}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.f{display:grid;gap:4px}.f.full{grid-column:1/-1}.f label{font-size:13px;font-weight:600;color:var(--muted)}.f input,.f select,.f textarea{width:100%;border:1px solid #b8c3d8;border-radius:3px;padding:9px 10px;background:#fff}.f textarea{min-height:110px;resize:vertical}.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid #b8c9f1;border-color:var(--blue)}.f small{color:var(--muted);font-size:12px}.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:14px 16px}.stat b{display:block;font:700 28px var(--serif);color:var(--navy)}.stat span{font-size:13px;color:var(--muted)}
+.tw{overflow:auto;border:1px solid var(--line);background:#fff}table{width:100%;border-collapse:collapse;min-width:640px}th{text-align:left;background:#eef2f9;color:#44526a;font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:10px 12px}td{padding:11px 12px;border-top:1px solid #e9edf4;vertical-align:top}td small{display:block;color:var(--muted)}.acts2{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:2px;background:#e3f4ec;color:var(--green)}.pill.d{background:#fdf1d6;color:#7a5400}.pill.a{background:#eceff4;color:#54617a}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.filters input,.filters select{border:1px solid #b8c3d8;border-radius:3px;padding:8px 10px;background:#fff;min-width:150px}
+.empty{padding:26px;text-align:center;color:var(--muted)}.note{background:#fff7e0;border:1px solid #ecd28a;color:#6a4b00;padding:11px 15px;margin-bottom:16px;font-size:14px}.back{background:none;border:0;color:var(--blue);font-weight:600;padding:0;margin-bottom:10px}
+.drop{border:1px dashed #9fb0cf;background:#f8faff;padding:14px}.drop input{margin-top:6px}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--navy2);color:#fff;padding:12px 18px;max-width:380px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:30;border-left:4px solid var(--gold)}.toast.show{opacity:1;transform:none}
+#gate{position:fixed;inset:0;z-index:99;background:var(--navy2);display:flex;align-items:center;justify-content:center;padding:20px}#gate .box{background:#fff;padding:30px;width:min(420px,100%);border-top:4px solid var(--gold)}#gate h1{font:700 24px var(--serif);color:var(--navy);margin:0 0 6px}#gate label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 4px}#gate input{width:100%;padding:10px;border:1px solid #b8c3d8;border-radius:3px}#gate .btn{width:100%;margin-top:18px}#gMsg{color:var(--red);font-size:14px;margin-top:10px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:fixed;left:-250px;width:240px;z-index:20;transition:.2s}.side.open{left:0}.burger{display:block}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.content{padding:20px 16px 60px}.top{padding:0 16px}}
+</style></head><body>
+<div id="gate"><div class="box"><div style="font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:700">CAMPUSVERSE CAS · ADMINISTRATORS ONLY</div><h1>Administrator sign in</h1><p style="color:var(--muted);margin:0">Only administrator accounts can upload or manage material.</p><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="username"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password"><button class="btn" id="aGo">Sign in</button><div id="gMsg"></div><div id="gDiag" style="margin-top:12px;padding:10px;background:#f2f5fa;border:1px solid #d8dfeb;font-size:13px;color:#33415a;word-break:break-all"></div><button class="btn alt" type="button" id="gTest" style="margin-top:10px">Test connection</button><p style="margin:14px 0 0"><a href="index.html">← Back to the public site</a></p></div></div>
+
+<div class="shell">
+<aside class="side" id="side"><div class="brand"><div class="crest">CV</div><div><b>CampusVerse</b><small>ADMIN CONSOLE</small></div></div>
+<nav id="nav"><button data-v="overview" class="on">Overview</button><button data-v="subjects">Subjects</button><button data-v="syllabus">Syllabus</button><button data-v="tips">Important tips</button><button data-v="library">All uploads</button><button data-v="notices">Notices</button><button data-v="music">Background music</button></nav>
+<div class="foot" id="foot"><a href="index.html">← Public site</a></div></aside>
+<div class="main"><div class="top"><button class="burger" id="burger">☰</button><div class="crumb">Admin / <b id="crumb">Overview</b></div></div><div class="content">
+
+<section class="view on" id="v-overview"><div class="h"><div><h1>Overview</h1><p>Create subjects, then upload notes, papers and syllabus into them.</p></div><div class="acts" style="margin:0"><button class="btn" data-go="subjects">＋ Create a subject</button><button class="btn alt" data-new="syllabus">＋ Upload syllabus</button></div></div>
+<div class="stats"><div class="stat"><b id="stSub">0</b><span>Subjects</span></div><div class="stat"><b id="stPub">0</b><span>Published files</span></div><div class="stat"><b id="stDraft">0</b><span>Drafts</span></div><div class="stat"><b id="stSyl">0</b><span>Syllabus files</span></div><div class="stat"><b id="stTip">0</b><span>Tips</span></div></div>
+<div class="card"><h3>How it works</h3><ol style="margin:0;padding-left:20px;line-height:1.9"><li><b>Subjects</b> → create a subject with its branch, year and semester.</li><li>Open the subject → <b>Upload to this subject</b> (notes, previous year papers, question banks, practice sheets, lectures).</li><li><b>Syllabus</b> → upload the first-year and second-year syllabus for each branch.</li><li><b>Important tips</b> → optional short guides; attach them to a subject or keep them general.</li></ol></div>
+<div class="card"><h3>Latest uploads</h3><div class="tw"><table><thead><tr><th>Title</th><th>Type</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div></div></section>
+
+<section class="view" id="v-subjects"><div class="h"><div><h1>Subjects</h1><p>Every subject you create appears here. Open one to upload material into it.</p></div></div>
+<div class="card"><h3 id="sFormTitle">Create a subject</h3><form id="sForm"><input type="hidden" id="sId"><div class="grid"><div class="f full"><label>Subject name *</label><input id="sName" required placeholder="e.g. Thermodynamics"></div><div class="f"><label>Subject code</label><input id="sCode" placeholder="e.g. BME 301 (optional)"></div><div class="f"><label>Branch *</label><select id="sBranch" required></select></div><div class="f"><label>Year *</label><select id="sYear"><option>1</option><option>2</option><option>3</option><option>4</option></select></div><div class="f"><label>Semester *</label><select id="sSem"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div></div><div class="acts"><button class="btn" id="sSave" type="submit">Create subject</button><button class="btn alt" type="button" id="sClear">Clear</button></div></form></div>
+<div class="filters"><input id="sSearch" placeholder="Search subjects…"><select id="sFBranch"></select><select id="sFYear"><option value="">All years</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></div>
+<div class="tw"><table><thead><tr><th>Subject</th><th>Branch</th><th>Year / Sem</th><th>Files</th><th></th></tr></thead><tbody id="sRows"></tbody></table></div></section>
+
+<section class="view" id="v-subject"><button class="back" data-go="subjects">← All subjects</button><div class="h"><div><h1 id="dName">Subject</h1><p id="dMeta"></p></div><div class="acts" style="margin:0"><button class="btn" id="dUpload">＋ Upload to this subject</button><button class="btn alt" id="dTip">＋ Add an important tip</button></div></div><div id="dBody"></div></section>
+
+<section class="view" id="v-syllabus"><div class="h"><div><h1>Syllabus</h1><p>Upload the syllabus for each branch and year, or for a single subject.</p></div><button class="btn" data-new="syllabus">＋ Upload syllabus</button></div><div class="tw"><table><thead><tr><th>Title</th><th>Applies to</th><th>Status</th><th></th></tr></thead><tbody id="sylRows"></tbody></table></div></section>
+
+<section class="view" id="v-tips"><div class="h"><div><h1>Important tips</h1><p>Optional. Short “how to” guides shown on the Important tips page and inside subjects.</p></div><button class="btn" data-new="tips">＋ Add a tip</button></div><div class="tw"><table><thead><tr><th>Tip</th><th>Applies to</th><th>Status</th><th></th></tr></thead><tbody id="tipRows"></tbody></table></div></section>
+
+<section class="view" id="v-library"><div class="h"><div><h1>All uploads</h1><p>Everything in one list. Publish, unpublish, edit or delete.</p></div></div><div class="filters"><input id="lSearch" placeholder="Search title or subject…"><select id="lType"></select><select id="lStatus"><option value="">All statuses</option><option value="published">Published</option><option value="pending">Draft</option><option value="archived">Archived</option></select></div><div class="tw"><table><thead><tr><th>Title</th><th>Type</th><th>Applies to</th><th>Status</th><th></th></tr></thead><tbody id="lRows"></tbody></table></div></section>
+
+<section class="view" id="v-editor"><button class="back" id="eBack">← Back</button><div class="h"><div><h1 id="eTitle">Upload</h1><p id="eSub"></p></div></div>
+<div class="card"><form id="eForm"><input type="hidden" id="eId"><div class="grid">
+<div class="f"><label>What are you uploading? *</label><select id="eType"></select></div>
+<div class="f"><label id="eSubjLabel">Subject *</label><select id="eSubject"></select></div>
+<div class="f"><label>Branch *</label><select id="eBranch"></select></div>
+<div class="f"><label>Year *</label><select id="eYear"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="f" id="eSemWrap"><label>Semester</label><select id="eSem"><option value="">Not specific</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div class="f full"><label>Title *</label><input id="eName" required placeholder="e.g. Unit 1 — Laws of Thermodynamics"></div>
+<div class="f full"><label id="eDescLabel">Description (optional)</label><textarea id="eDesc"></textarea></div>
+<div class="f full" id="eFileWrap"><label>File (PDF recommended)</label><div class="drop"><input id="eFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip,.jpg,.jpeg,.png"><div id="eCur" style="font-size:13px;color:var(--muted);margin-top:6px"></div></div></div>
+<div class="f full" id="eUrlWrap"><label>…or a link instead of a file</label><input id="eUrl" type="url" placeholder="https://…"><small>Use either a file or a link, not both.</small></div>
+</div><div class="acts"><button class="btn" type="button" id="ePublish">Publish</button><button class="btn alt" type="submit" id="eDraft">Save as draft</button></div></form></div></section>
+
+<section class="view" id="v-music"><div class="h"><div><h1>Background music</h1><p>Choose the song that plays on the public website and set how loud it is.</p></div></div>
+<div class="card"><form id="mForm"><div class="grid">
+<div class="f full"><label>Current song</label><div id="mCur" style="color:var(--muted)">No song uploaded yet.</div><audio id="mPrev" controls style="width:100%;margin-top:6px;display:none"></audio></div>
+<div class="f full"><label>Upload a song (MP3, M4A, WAV or OGG, max 25 MB)</label><input id="mFile" type="file" accept="audio/*"><small>Uploading a new song replaces the old one. Only use music you have the right to play publicly.</small></div>
+<div class="f full"><label>Song title (shown when visitors hover the music button)</label><input id="mTitle" placeholder="e.g. Campus theme"></div>
+<div class="f full"><label>Volume: <b id="mVolOut">30</b>%</label><input id="mVol" type="range" min="0" max="100" value="30"><small>Background music works best at 15–40%. Move the slider to hear it in the preview above.</small></div>
+<div class="f full"><label style="display:flex;gap:8px;align-items:center"><input id="mOn" type="checkbox" style="width:auto"> Play this music on the public website</label></div>
+</div><div class="acts"><button class="btn" id="mSave" type="submit">Save music settings</button><button class="btn alt" type="button" id="mRemove">Remove song</button></div></form></div>
+<div class="note">Browsers do not allow sound to start by itself. On the public site the music starts after the visitor's first click or tap, and there is a small <b>Play / Pause music</b> button at the bottom-left so anyone can stop it.</div></section>
+
+<section class="view" id="v-notices"><div class="h"><div><h1>Notices</h1><p>Short announcements shown on the home page and the Notices page.</p></div></div>
+<div class="card"><h3>Post a notice</h3><form id="nForm"><input type="hidden" id="nId"><div class="grid"><div class="f full"><label>Title *</label><input id="nTitle" required></div><div class="f"><label>Category</label><select id="nCat"><option>General</option><option>Academics</option><option>Examinations</option></select></div><div class="f"><label>Expiry date (optional)</label><input id="nExp" type="date"></div><div class="f full"><label>Notice *</label><textarea id="nBody" required></textarea></div><div class="f"><label>Image or PDF (max 15 MB)</label><input id="nFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></div><div class="f"><label>…or a link</label><input id="nUrl" type="url" placeholder="https://…"></div></div><div class="acts"><button class="btn" id="nSave" type="submit">Publish notice</button><button class="btn alt" type="button" id="nClear">Clear</button></div><small id="nNote" style="color:var(--muted)"></small></form></div>
+<div class="tw"><table><thead><tr><th>Notice</th><th>Category</th><th>Status</th><th></th></tr></thead><tbody id="nRows"></tbody></table></div></section>
+</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { supabase, isConfigured, configMessage, escapeHtml as esc } from './src/supabase-client.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './src/supabase-config.js';
+const $=id=>document.getElementById(id);
+const TYPES=[['notes','Notes'],['pyq','Previous year paper'],['question_bank','Question bank'],['practice_sheet','Practice sheet'],['random_exercise','Random exercise'],['lecture','Lecture'],['syllabus','Syllabus'],['tips','Important tip']];
+const TL=Object.fromEntries(TYPES);
+const SHORT={'CSE':'CSE','CSE-AIML':'CSE (AI & ML)','MME':'Mechanical & Mechatronics','EE-VLSI':'Electronics, VLSI & Technology'};
+const BUCKET='campus-resources';
+let bgm=null,me=null,branches=[],subjects=[],res=[],notices=[],view='overview',backTo={v:'overview'};
+const bn=id=>{const b=branches.find(x=>x.id===id);return b?(SHORT[b.code]||b.name):'—'};
+const subj=id=>subjects.find(x=>x.id===id);
+const stLabel=s=>s==='published'?'Published':s==='archived'?'Archived':'Draft';
+const stCls=s=>s==='published'?'':s==='archived'?'a':'d';
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),4200)}
+
+/* ---------- navigation ---------- */
+const TITLES={overview:'Overview',subjects:'Subjects',subject:'Subjects',syllabus:'Syllabus',tips:'Important tips',library:'All uploads',notices:'Notices',music:'Background music',editor:'Upload'};
+function go(v,arg){
+ view=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ const navKey=v==='subject'?'subjects':v==='editor'?(backTo.v==='subject'?'subjects':backTo.v):v;
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===navKey));
+ $('crumb').textContent=TITLES[v]||v;$('side').classList.remove('open');window.scrollTo(0,0);
+ if(v==='subject')renderSubject(arg);
+}
+document.addEventListener('click',e=>{
+ const n=e.target.closest('#nav button');if(n){go(n.dataset.v);return}
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const nw=e.target.closest('[data-new]');if(nw){openEditor({type:nw.dataset.new});return}
+ const a=e.target.closest('[data-act]');if(a)rowAction(a);
+ const os=e.target.closest('[data-open-subject]');if(os)go('subject',os.dataset.openSubject);
+ const es=e.target.closest('[data-edit-subject]');if(es)editSubject(es.dataset.editSubject);
+ const ds=e.target.closest('[data-del-subject]');if(ds)deleteSubject(ds.dataset.delSubject,ds);
+});
+$('burger').onclick=()=>$('side').classList.toggle('open');
+
+/* ---------- connection diagnostics ---------- */
+(function(){let host='(invalid URL)';try{host=new URL(SUPABASE_URL).host}catch(e){}
+ $('gDiag').innerHTML='This page is using project: <b>'+esc(host)+'</b><br>Key starts with: <b>'+esc(String(SUPABASE_ANON_KEY).slice(0,18))+'…</b>';
+ $('gTest').onclick=async()=>{const out=[];const log=t=>{out.push(t);$('gDiag').innerHTML='This page is using project: <b>'+esc(host)+'</b><br>'+out.map(esc).join('<br>')};log('Testing…');
+  const tests=[['Auth service',SUPABASE_URL+'/auth/v1/health'],['Database',SUPABASE_URL+'/rest/v1/branches?select=code&limit=1']];
+  for(const [name,url] of tests){try{const r=await fetch(url,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});const t=(await r.text()).slice(0,120);log(name+': HTTP '+r.status+' '+t)}catch(e){log(name+': FAILED to reach ('+e.message+')')}}
+  log('Done. Send this text to Claude.')};
+})();
+/* ---------- auth ---------- */
+function gate(msg=''){$('gate').style.display='flex';$('gMsg').textContent=msg}
+async function verify(){const {data,error}=await supabase.rpc('is_admin');if(error)throw error;return data===true}
+async function boot(user){me=user;$('gate').style.display='none';$('foot').innerHTML=`Signed in as<br><b style="color:#fff">${esc(me.email||'Administrator')}</b><br><a href="index.html">← Public site</a> · <button id="out">Sign out</button>`;$('out').onclick=async()=>{await supabase.auth.signOut();location.reload()};await loadAll()}
+async function signIn(){
+ if(!isConfigured){gate(configMessage());return}
+ const email=$('aEmail').value.trim(),password=$('aPass').value;if(!email||!password){gate('Enter your email and password.');return}
+ $('aGo').disabled=true;
+ try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;if(!await verify()){await supabase.auth.signOut();throw new Error('This account is not an administrator.')}$('aPass').value='';await boot(data.user)}
+ catch(e){gate(e.message||'Sign-in failed.')}finally{$('aGo').disabled=false}
+}
+$('aGo').onclick=signIn;$('aPass').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
+(async()=>{if(!isConfigured){gate(configMessage());return}const {data:{session}}=await supabase.auth.getSession();if(!session){gate('Sign in with your administrator account.');return}try{if(!await verify()){await supabase.auth.signOut();gate('This account is not an administrator.');return}await boot(session.user)}catch(e){gate(e.message)}})();
+
+/* ---------- data ---------- */
+async function loadAll(){
+ const [b,s,r,n,m]=await Promise.all([
+  supabase.from('branches').select('id,code,name').order('name'),
+  supabase.from('subjects').select('id,branch_id,year_of_study,semester,code,name').order('name'),
+  supabase.from('resources').select('id,title,resource_type,status,branch_id,subject_id,year_of_study,semester,description,storage_path,external_url,created_at').order('created_at',{ascending:false}),
+  supabase.from('announcements').select('id,title,body,category,status,published_at,expires_at,attachment_url,attachment_path').order('created_at',{ascending:false}),
+  supabase.from('site_settings').select('value').eq('key','bgm').maybeSingle()
+ ]);
+ if(b.error||s.error||r.error){toast('Could not load data: '+(b.error||s.error||r.error).message);return}
+ branches=b.data||[];subjects=s.data||[];res=r.data||[];notices=n.data||[];bgm=m?.data?.value||null;renderMusic();
+ const bo=branches.map(x=>`<option value="${x.id}">${esc(SHORT[x.code]||x.name)}</option>`).join('');
+ $('sBranch').innerHTML=bo;$('eBranch').innerHTML=bo;$('sFBranch').innerHTML='<option value="">All branches</option>'+bo;
+ $('eType').innerHTML=TYPES.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+ $('lType').innerHTML='<option value="">All types</option>'+TYPES.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+ renderAll();if(view==='subject'&&$('dName').dataset.id)renderSubject($('dName').dataset.id);
+}
+function renderAll(){renderOverview();renderSubjects();renderSyllabus();renderTips();renderLibrary();renderNotices()}
+
+/* ---------- shared table pieces ---------- */
+function appliesTo(r){const s=subj(r.subject_id);return s?`<strong>${esc(s.name)}</strong><small>${esc(bn(r.branch_id))} · Year ${s.year_of_study} · Sem ${s.semester}</small>`:`<strong>${esc(bn(r.branch_id))}</strong><small>${r.year_of_study?'Year '+r.year_of_study:'All years'}${r.semester?' · Sem '+r.semester:''} · general</small>`}
+function actions(r){return `<div class="acts2"><button class="mini" data-act="edit" data-id="${r.id}">Edit</button>${r.status==='published'?`<button class="mini" data-act="unpublish" data-id="${r.id}">Unpublish</button>`:`<button class="mini" data-act="publish" data-id="${r.id}">Publish</button>`}<button class="mini red" data-act="delete" data-id="${r.id}">Delete</button></div>`}
+const pill=r=>`<span class="pill ${stCls(r.status)}">${stLabel(r.status)}</span>`;
+const fileNote=r=>r.storage_path?'File uploaded':r.external_url?'Link':'';
+
+function renderOverview(){
+ $('stSub').textContent=subjects.length;$('stPub').textContent=res.filter(r=>r.status==='published'&&!['tips','syllabus'].includes(r.resource_type)).length;
+ $('stDraft').textContent=res.filter(r=>r.status!=='published'&&r.status!=='archived').length;$('stSyl').textContent=res.filter(r=>r.resource_type==='syllabus').length;$('stTip').textContent=res.filter(r=>r.resource_type==='tips').length;
+ $('recent').innerHTML=res.slice(0,6).map(r=>`<tr><td><strong>${esc(r.title)}</strong><small>${esc(subj(r.subject_id)?.name||bn(r.branch_id))}</small></td><td>${TL[r.resource_type]||r.resource_type}</td><td>${pill(r)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Nothing uploaded yet. Start by creating a subject.</td></tr>';
+}
+function renderSubjects(){
+ const q=$('sSearch').value.toLowerCase(),b=$('sFBranch').value,y=$('sFYear').value;
+ const rows=subjects.filter(s=>(!b||s.branch_id===b)&&(!y||String(s.year_of_study)===y)&&(s.name+' '+(s.code||'')).toLowerCase().includes(q));
+ $('sRows').innerHTML=rows.map(s=>{const n=res.filter(r=>r.subject_id===s.id).length;return `<tr><td><strong>${esc(s.name)}</strong><small>${esc(s.code||'No code')}</small></td><td>${esc(bn(s.branch_id))}</td><td>Year ${s.year_of_study} · Sem ${s.semester}</td><td>${n}</td><td><div class="acts2"><button class="mini" style="background:var(--navy);color:#fff" data-open-subject="${s.id}">Open &amp; upload</button><button class="mini" data-edit-subject="${s.id}">Edit</button><button class="mini red" data-del-subject="${s.id}">Delete</button></div></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">No subjects yet. Create the first one above.</td></tr>';
+}
+['sSearch','sFBranch','sFYear'].forEach(i=>$(i).addEventListener('input',renderSubjects));
+function renderSyllabus(){const rows=res.filter(r=>r.resource_type==='syllabus');$('sylRows').innerHTML=rows.map(r=>`<tr><td><strong>${esc(r.title)}</strong><small>${fileNote(r)}</small></td><td>${appliesTo(r)}</td><td>${pill(r)}</td><td>${actions(r)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No syllabus uploaded yet.</td></tr>'}
+function renderTips(){const rows=res.filter(r=>r.resource_type==='tips');$('tipRows').innerHTML=rows.map(r=>`<tr><td><strong>${esc(r.title)}</strong><small>${esc((r.description||'').slice(0,90))}</small></td><td>${appliesTo(r)}</td><td>${pill(r)}</td><td>${actions(r)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No tips yet. Tips are optional.</td></tr>'}
+function renderLibrary(){const q=$('lSearch').value.toLowerCase(),t=$('lType').value,s=$('lStatus').value;const rows=res.filter(r=>(!t||r.resource_type===t)&&(!s||r.status===s)&&(r.title+' '+(subj(r.subject_id)?.name||'')).toLowerCase().includes(q));$('lRows').innerHTML=rows.map(r=>`<tr><td><strong>${esc(r.title)}</strong><small>${fileNote(r)}</small></td><td>${TL[r.resource_type]||r.resource_type}</td><td>${appliesTo(r)}</td><td>${pill(r)}</td><td>${actions(r)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nothing found.</td></tr>'}
+['lSearch','lType','lStatus'].forEach(i=>$(i).addEventListener('input',renderLibrary));
+
+/* ---------- subject detail ---------- */
+function renderSubject(id){
+ const s=subj(id);if(!s){go('subjects');return}
+ $('dName').textContent=s.name;$('dName').dataset.id=id;$('dMeta').textContent=[s.code,bn(s.branch_id),`Year ${s.year_of_study}`,`Semester ${s.semester}`].filter(Boolean).join(' · ');
+ $('dUpload').onclick=()=>openEditor({subjectId:id,type:'notes'});$('dTip').onclick=()=>openEditor({subjectId:id,type:'tips'});
+ const rs=res.filter(r=>r.subject_id===id);
+ const body=TYPES.map(([t,l])=>[t,l,rs.filter(r=>r.resource_type===t)]).filter(x=>x[2].length).map(([t,l,list])=>`<div class="card"><h3>${l} <span style="font:400 14px var(--sans);color:var(--muted)">(${list.length})</span></h3><div class="tw"><table><tbody>${list.map(r=>`<tr><td><strong>${esc(r.title)}</strong><small>${esc(r.description?r.description.slice(0,80):fileNote(r))}</small></td><td style="width:110px">${pill(r)}</td><td style="width:230px">${actions(r)}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
+ $('dBody').innerHTML=body||'<div class="card"><div class="empty">Nothing uploaded to this subject yet. Click <b>Upload to this subject</b> to add notes, papers, question banks and more.</div></div>';
+}
+
+/* ---------- subjects CRUD ---------- */
+function resetSubject(){$('sForm').reset();$('sId').value='';$('sFormTitle').textContent='Create a subject';$('sSave').textContent='Create subject'}
+$('sClear').onclick=resetSubject;
+function editSubject(id){const s=subj(id);if(!s)return;$('sId').value=id;$('sName').value=s.name;$('sCode').value=s.code||'';$('sBranch').value=s.branch_id;$('sYear').value=s.year_of_study;$('sSem').value=s.semester;$('sFormTitle').textContent='Edit subject';$('sSave').textContent='Save changes';$('sForm').scrollIntoView({behavior:'smooth'})}
+$('sForm').addEventListener('submit',async e=>{
+ e.preventDefault();const id=$('sId').value;
+ const p={name:$('sName').value.trim(),code:$('sCode').value.trim()||null,branch_id:$('sBranch').value,year_of_study:Number($('sYear').value),semester:Number($('sSem').value)};
+ if(!p.name){toast('Enter a subject name.');return}
+ $('sSave').disabled=true;
+ try{const r=id?await supabase.from('subjects').update(p).eq('id',id):await supabase.from('subjects').insert(p);if(r.error)throw r.error;toast(id?'Subject updated.':'Subject created. Open it to start uploading.');resetSubject();await loadAll()}
+ catch(err){toast('Could not save: '+err.message)}finally{$('sSave').disabled=false}
+});
+async function deleteSubject(id,btn){
+ const s=subj(id),n=res.filter(r=>r.subject_id===id).length;
+ if(n){toast(`Cannot delete: ${n} item(s) are inside this subject. Delete or move them first.`);return}
+ if(!confirm(`Delete the subject “${s.name}”?`))return;btn.disabled=true;
+ const {error}=await supabase.from('subjects').delete().eq('id',id);if(error){toast('Could not delete: '+error.message);btn.disabled=false;return}toast('Subject deleted.');await loadAll();
+}
+
+/* ---------- editor (one form for every upload) ---------- */
+function refreshSubjectChoices(keep){
+ const b=$('eBranch').value,y=$('eYear').value,t=$('eType').value;
+ const opt=t==='syllabus'||t==='tips'?'<option value="">— None (applies to the whole branch/year) —</option>':'<option value="">Select a subject</option>';
+ const list=subjects.filter(s=>(!b||s.branch_id===b)&&(!y||String(s.year_of_study)===y));
+ $('eSubject').innerHTML=opt+list.map(s=>`<option value="${s.id}">${esc((s.code?s.code+' — ':'')+s.name)} (Y${s.year_of_study} S${s.semester})</option>`).join('');
+ if(keep&&list.some(s=>s.id===keep))$('eSubject').value=keep;
+}
+function syncEditorUI(){
+ const t=$('eType').value,isTip=t==='tips',isSyl=t==='syllabus';
+ $('eSubjLabel').textContent=isTip||isSyl?'Subject (optional)':'Subject *';
+ $('eDescLabel').textContent=isTip?'Tip *':'Description (optional)';$('eDesc').required=isTip;$('eDesc').placeholder=isTip?'Write the tip, e.g. how to prepare this subject in 2 weeks…':'';
+ $('eFileWrap').querySelector('label').textContent=isTip?'Attachment (optional)':'File (PDF recommended)';
+ $('eUrlWrap').querySelector('label').textContent=isTip?'…or a link (optional)':'…or a link instead of a file';
+ $('eYear').required=false;
+}
+function openEditor(o={}){
+ backTo={v:view,arg:$('dName').dataset.id};if(view==='editor')return;
+ $('eForm').reset();$('eId').value='';$('eCur').textContent='';
+ const s=o.subjectId?subj(o.subjectId):null;
+ $('eType').value=o.type||'notes';
+ if(s){$('eBranch').value=s.branch_id;$('eYear').value=s.year_of_study;$('eSem').value=s.semester}
+ refreshSubjectChoices(o.subjectId);syncEditorUI();
+ $('eTitle').textContent=o.type==='syllabus'?'Upload syllabus':o.type==='tips'?'Add an important tip':'Upload material';
+ $('eSub').textContent=s?`Into: ${s.name}`:'';
+ $('ePublish').textContent='Publish';go('editor');
+}
+['eBranch','eYear'].forEach(i=>$(i).addEventListener('change',()=>refreshSubjectChoices($('eSubject').value)));
+$('eType').addEventListener('change',()=>{refreshSubjectChoices($('eSubject').value);syncEditorUI()});
+$('eSubject').addEventListener('change',()=>{const s=subj($('eSubject').value);if(s){$('eBranch').value=s.branch_id;$('eYear').value=s.year_of_study;$('eSem').value=s.semester}});
+$('eBack').onclick=()=>{go(backTo.v==='editor'?'overview':backTo.v,backTo.arg)};
+function editResource(r){
+ backTo={v:view,arg:$('dName').dataset.id};
+ $('eForm').reset();$('eId').value=r.id;$('eType').value=r.resource_type;$('eBranch').value=r.branch_id;$('eYear').value=r.year_of_study||'';$('eSem').value=r.semester||'';refreshSubjectChoices(r.subject_id);syncEditorUI();
+ $('eName').value=r.title;$('eDesc').value=r.description||'';$('eUrl').value=r.external_url||'';
+ $('eCur').textContent=r.storage_path?'A file is already attached. Choose a new file only to replace it.':'';
+ $('eTitle').textContent='Edit';$('eSub').textContent='';$('ePublish').textContent='Save & publish';go('editor');
+}
+async function saveEditor(status){
+ if(!me){toast('Session expired. Sign in again.');return}
+ const id=$('eId').value,old=id?res.find(r=>r.id===id):null,type=$('eType').value,isTip=type==='tips',isSyl=type==='syllabus';
+ const title=$('eName').value.trim(),desc=$('eDesc').value.trim(),file=$('eFile').files[0],url=$('eUrl').value.trim(),subjectId=$('eSubject').value||null,branchId=$('eBranch').value;
+ if(!title){toast('Enter a title.');return}
+ if(!branchId){toast('Choose a branch.');return}
+ if(!isTip&&!isSyl&&!subjectId){toast('Choose the subject this belongs to. Create the subject first if it does not exist.');return}
+ if(isSyl&&!$('eYear').value&&!subjectId){toast('Choose the year this syllabus is for.');return}
+ if(isTip&&!desc){toast('Write the tip text.');return}
+ if(file&&url){toast('Use a file or a link, not both.');return}
+ if(!isTip&&!file&&!url&&!old?.storage_path&&!old?.external_url){toast('Attach a file or paste a link.');return}
+ const bs=[$('ePublish'),$('eDraft')];bs.forEach(b=>b.disabled=true);
+ let path=old?.storage_path||null,uploaded=false;
+ try{
+  if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');path=`${me.id}/${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error}=await supabase.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'});if(error)throw new Error('Upload failed: '+error.message);uploaded=true}
+  if(url)path=null;
+  const s=subj(subjectId);
+  const payload={title,resource_type:type,branch_id:s?s.branch_id:branchId,subject_id:subjectId,year_of_study:s?s.year_of_study:($('eYear').value?Number($('eYear').value):null),semester:s?s.semester:($('eSem').value?Number($('eSem').value):null),description:desc||null,storage_path:path,external_url:url||null,status,verified_by:status==='published'?me.id:null};
+  const r=id?await supabase.from('resources').update(payload).eq('id',id):await supabase.from('resources').insert({...payload,uploaded_by:me.id});
+  if(r.error)throw new Error(r.error.message);
+  if(id&&file&&old?.storage_path)await supabase.storage.from(BUCKET).remove([old.storage_path]);
+  toast(status==='published'?'Published. It is now live on the public site.':'Saved as a draft. Publish it when ready.');
+  await loadAll();go(backTo.v==='editor'?'overview':backTo.v,backTo.arg);
+ }catch(e){if(uploaded&&path)await supabase.storage.from(BUCKET).remove([path]);toast('Nothing was saved. '+e.message)}
+ finally{bs.forEach(b=>b.disabled=false)}
+}
+$('ePublish').onclick=()=>saveEditor('published');
+$('eForm').addEventListener('submit',e=>{e.preventDefault();saveEditor('pending')});
+
+async function rowAction(btn){
+ const r=res.find(x=>x.id===btn.dataset.id);if(!r)return;const a=btn.dataset.act;
+ if(a==='edit'){editResource(r);return}
+ if(a==='publish'||a==='unpublish'){const st=a==='publish'?'published':'pending';const {error}=await supabase.from('resources').update({status:st,verified_by:st==='published'?me.id:null}).eq('id',r.id);if(error){toast(error.message);return}toast(a==='publish'?'Published.':'Unpublished (saved as draft).');await loadAll();return}
+ if(a==='delete'){
+  if(!confirm(`Permanently delete “${r.title}”? This cannot be undone.`))return;btn.disabled=true;
+  const {error}=await supabase.from('resources').delete().eq('id',r.id);if(error){toast('Could not delete: '+error.message);btn.disabled=false;return}
+  if(r.storage_path){const {error:fe}=await supabase.storage.from(BUCKET).remove([r.storage_path]);if(fe)toast('Deleted, but the stored file could not be removed.');else toast('Deleted.')}else toast('Deleted.');
+  await loadAll();
+ }
+}
+
+/* ---------- background music ---------- */
+const MB='campus-media';
+function renderMusic(){
+ $('mVol').value=Math.round((bgm?.volume??0.3)*100);$('mVolOut').textContent=$('mVol').value;$('mOn').checked=!!bgm?.enabled;$('mTitle').value=bgm?.title||'';
+ const has=!!bgm?.url;$('mCur').textContent=has?(bgm.title||'Song uploaded'):'No song uploaded yet.';
+ $('mPrev').style.display=has?'block':'none';if(has&&$('mPrev').getAttribute('src')!==bgm.url)$('mPrev').src=bgm.url;$('mPrev').volume=Number($('mVol').value)/100;
+}
+$('mVol').addEventListener('input',()=>{$('mVolOut').textContent=$('mVol').value;$('mPrev').volume=Number($('mVol').value)/100});
+async function saveMusic(v,newPath,oldPath){
+ const {error}=await supabase.from('site_settings').upsert({key:'bgm',value:v,updated_at:new Date().toISOString()});
+ if(error){if(newPath)await supabase.storage.from(MB).remove([newPath]);throw new Error(error.message)}
+ if(oldPath&&oldPath!==v.path)await supabase.storage.from(MB).remove([oldPath]);
+}
+$('mForm').addEventListener('submit',async e=>{
+ e.preventDefault();const file=$('mFile').files[0];
+ if(file&&(!file.type.startsWith('audio/')||file.size>25*1024*1024)){toast('Choose an audio file (MP3, M4A, WAV or OGG) up to 25 MB.');return}
+ if($('mOn').checked&&!file&&!bgm?.url){toast('Upload a song first.');return}
+ $('mSave').disabled=true;let np=null;
+ try{
+  const v={...(bgm||{}),enabled:$('mOn').checked,volume:Number($('mVol').value)/100,title:$('mTitle').value.trim()};
+  if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');np=`bgm/${Date.now()}-${safe}`;const {error}=await supabase.storage.from(MB).upload(np,file,{upsert:false,contentType:file.type});if(error)throw new Error('Upload failed: '+error.message);v.path=np;v.url=supabase.storage.from(MB).getPublicUrl(np).data.publicUrl}
+  await saveMusic(v,np,file?bgm?.path:null);$('mFile').value='';toast('Music settings saved. They are live on the public site.');await loadAll();
+ }catch(err){toast('Not saved: '+err.message)}finally{$('mSave').disabled=false}
+});
+$('mRemove').addEventListener('click',async()=>{
+ if(!bgm?.url){toast('There is no song to remove.');return}if(!confirm('Remove the song and stop the music on the website?'))return;
+ try{await saveMusic({enabled:false,volume:bgm.volume??0.3,title:'',url:null,path:null},null,bgm.path);$('mPrev').removeAttribute('src');toast('Song removed.');await loadAll()}catch(err){toast('Could not remove: '+err.message)}
+});
+
+/* ---------- notices ---------- */
+const NB='campus-announcements';
+function renderNotices(){$('nRows').innerHTML=notices.map(a=>`<tr><td><strong>${esc(a.title)}</strong><small>${esc((a.body||'').slice(0,90))}</small></td><td>${esc(a.category)}</td><td><span class="pill ${a.status==='published'?'':'d'}">${a.status==='published'?'Published':'Draft'}</span></td><td><div class="acts2"><button class="mini" data-n="edit" data-id="${a.id}">Edit</button><button class="mini" data-n="toggle" data-id="${a.id}">${a.status==='published'?'Unpublish':'Publish'}</button><button class="mini red" data-n="del" data-id="${a.id}">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No notices yet.</td></tr>'}
+function resetNotice(){$('nForm').reset();$('nId').value='';$('nSave').textContent='Publish notice';$('nNote').textContent=''}$('nClear').onclick=resetNotice;
+$('nRows').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-n]');if(!b)return;const a=notices.find(x=>x.id===b.dataset.id);if(!a)return;
+ if(b.dataset.n==='edit'){$('nId').value=a.id;$('nTitle').value=a.title;$('nBody').value=a.body;$('nCat').value=a.category;$('nExp').value=a.expires_at?a.expires_at.slice(0,10):'';$('nUrl').value=a.attachment_path?'':(a.attachment_url||'');$('nSave').textContent='Save changes';$('nNote').textContent=a.attachment_url?'Has an attachment. Choose a new file or link to replace it.':'';$('nForm').scrollIntoView({behavior:'smooth'});return}
+ if(b.dataset.n==='toggle'){const st=a.status==='published'?'draft':'published';const {error}=await supabase.from('announcements').update({status:st,published_at:st==='published'?new Date().toISOString():a.published_at,updated_by:me.id}).eq('id',a.id);if(error){toast(error.message);return}toast(st==='published'?'Published.':'Unpublished.');await loadAll();return}
+ if(b.dataset.n==='del'){if(!confirm(`Delete the notice “${a.title}”?`))return;const {error}=await supabase.from('announcements').delete().eq('id',a.id);if(error){toast(error.message);return}if(a.attachment_path)await supabase.storage.from(NB).remove([a.attachment_path]);toast('Notice deleted.');await loadAll()}
+});
+$('nForm').addEventListener('submit',async e=>{
+ e.preventDefault();const id=$('nId').value,old=id?notices.find(x=>x.id===id):null,file=$('nFile').files[0],url=$('nUrl').value.trim();
+ if(file&&url){toast('Use a file or a link, not both.');return}
+ if(file&&(!['application/pdf','image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15*1024*1024)){toast('Use a JPG, PNG, WebP or PDF up to 15 MB.');return}
+ $('nSave').disabled=true;let aUrl=old?.attachment_url||null,aPath=old?.attachment_path||null,np=null;
+ try{
+  if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');np=`${me.id}/${Date.now()}-${crypto.randomUUID()}-${safe}`;const {error}=await supabase.storage.from(NB).upload(np,file,{upsert:false,contentType:file.type});if(error)throw new Error('Attachment upload failed: '+error.message);aPath=np;aUrl=supabase.storage.from(NB).getPublicUrl(np).data.publicUrl}
+  else if(url){aUrl=url;aPath=null}
+  const p={title:$('nTitle').value.trim(),body:$('nBody').value.trim(),category:$('nCat').value,audience:'Everyone',attachment_url:aUrl,attachment_path:aPath,published_at:old?.published_at||new Date().toISOString(),expires_at:$('nExp').value?new Date($('nExp').value+'T23:59:59').toISOString():null,status:'published',updated_by:me.id};
+  const r=id?await supabase.from('announcements').update(p).eq('id',id):await supabase.from('announcements').insert({...p,created_by:me.id});if(r.error)throw new Error(r.error.message);
+  if((file||url)&&old?.attachment_path)await supabase.storage.from(NB).remove([old.attachment_path]);
+  toast('Notice published.');resetNotice();await loadAll();
+ }catch(err){if(np)await supabase.storage.from(NB).remove([np]);toast('Not saved: '+err.message)}finally{$('nSave').disabled=false}
+});
+</script></body></html>

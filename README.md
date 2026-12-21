@@ -1,0 +1,35 @@
+# CampusVerse CAS — Academic Resource Portal (v13)
+
+A focused study-material website for the Centre for Advanced Studies, Lucknow.
+Public, no sign-up: students browse and download **syllabus, subject-wise notes, previous year papers,
+question banks, practice sheets, lectures and important tips**. Only administrators upload.
+
+## What changed in v13
+- New institutional design (navy / white / gold, serif headings, top navigation bar).
+- Removed: student sign-up / sign-in, community, Spotify, Instagram, campus-life and events pages.
+- Public pages: Home, Syllabus, Library (subjects → notes, papers, banks…), Important tips, Notices.
+- Admin console rebuilt around **subjects**: create a subject, open it, upload into it.
+- Syllabus can be uploaded per branch and year (first year, second year, …) or per subject.
+- Important tips are optional, text-based, and can be general or attached to a subject.
+- v13.1: admin-controlled background music (Admin → Background music). Run migration 009 once.
+
+## Admin workflow
+1. **Subjects → Create a subject** (name, code, branch, year, semester).
+2. Click **Open & upload** on the subject → **Upload to this subject** (notes, previous year paper, question bank,
+   practice sheet, random exercise, lecture). Choose **Publish** or **Save as draft**.
+3. **Syllabus → Upload syllabus** for each branch and year.
+4. **Important tips → Add a tip** (optional).
+5. **Notices** for short announcements.
+
+## Setup
+1. Upload this folder to the GitHub repository (replace the old files). Vercel: build `npm run build`, output `dist`.
+2. In Supabase → SQL Editor run **`supabase/migrations/000_complete_setup.sql`** once (creates everything, including syllabus and tips). Then create your admin user and promote it (see the SQL comment at the end of the instructions).
+3. Supabase → Authentication → Sign In / Providers → turn **off "Allow new users to sign up"**
+   (the site no longer has sign-up; the admin account already exists).
+4. `src/supabase-config.js` already holds the project URL and publishable key.
+5. Keep the `resource-download` Edge Function deployed (unchanged).
+
+## Notes
+- Existing uploads keep working. Old resource types are unchanged.
+- Resources without a subject (uploaded before v12) are still listed under *Library → type tabs* under “Other”.
+- Never put the `service_role` key in browser code.
