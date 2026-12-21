@@ -92,6 +92,7 @@ body.bg-page::before{content:"";position:fixed;inset:0;z-index:-1;background:lin
 <footer><div class="wrap"><div><b>Campus<span style="color:#3cc3dc">Verse</span> CAS</b>Study material for the students of the Centre for Advanced Studies, Lucknow.<br>Free to read and download. No account needed.</div><div><b>Explore</b><a href="#syllabus">Syllabus</a><a href="#library">Subject-wise library</a><a href="#tips">Important tips</a><a href="#notices">Notices</a><a href="#about">About us</a></div><div class="fine">© 2026 CampusVerse CAS · A student-run platform. Material is uploaded by the site administrators.<br><a href="#about" class="credit">Created by <b>Aviral Abhyuday and team</b></a></div></div></footer>
 
 <script type="module">
+import {initExtras} from '/src/extras.js';
 import { supabase, isConfigured, configMessage, escapeHtml as esc } from './src/supabase-client.js';
 import { STORAGE_BUCKET } from './src/supabase-config.js';
 const $=id=>document.getElementById(id);
@@ -409,6 +410,6 @@ function initMusic(){
  makeOrder();modes();load(0,false);place();
  if(!muted){start();const first=e=>{document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);if(e.target.closest&&e.target.closest('#bgmBox'))return;if(a.paused)start()};document.addEventListener('pointerdown',first);document.addEventListener('keydown',first)}
 }
-load().then(()=>{route();initMusic()});
+load().then(()=>{route();initMusic();initExtras({S,esc,supabase,fmt})});
 </script>
 </body></html>

@@ -1,0 +1,15 @@
+nav.main .x-nav{background:none;border:0;color:#fff;font:600 15px var(--sans);padding:13px 12px;cursor:pointer;text-align:left}nav.main .x-nav:hover{background:#17397a}nav.main .x-first{margin-left:auto}
+@media(max-width:700px){nav.main .x-first{margin-left:0}}
+.x-dlg{width:min(520px,calc(100vw - 24px));max-height:85vh;border:0;border-top:3px solid var(--gold);border-radius:6px;padding:18px;background:#fff;color:var(--ink)}.x-dlg::backdrop{background:#0008}
+.x-dlg h3{margin:14px 0 8px}.x-dlg input{width:100%;padding:8px;border:1px solid var(--line);border-radius:4px;font:inherit}
+.x-row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}.x-row>input{flex:1;min-width:80px;width:auto}.x-row>span{flex:1;min-width:150px}
+.x-b{border:1px solid var(--blue);background:none;color:var(--blue);border-radius:4px;padding:6px 10px;font:600 13px var(--sans);cursor:pointer;text-decoration:none}
+.x-big{font-size:48px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.x-cards{display:flex;gap:12px;flex-wrap:wrap}.x-card{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:12px 18px;min-width:160px}.x-card b{display:block;font-size:30px}
+html.x-dark{color-scheme:dark;--line:#2c3950;--muted:#a5b1c6;--soft:#151d2d;--ink:#e3e9f4}
+.x-dark body,.x-dark .masthead,.x-dark .menu,.x-dark .x-dlg,.x-dark .stats,.x-dark .stats>*,.x-dark .qtile,.x-dark .scard,.x-dark .rrow,.x-dark details.tip,.x-dark .notice,.x-dark .filters,.x-dark .empty,.x-dark .att,.x-dark .finder,.x-dark .pills button:not(.on),.x-dark .open:not(.solid){background:#111827;color:var(--ink)}
+.x-dark section.block.alt,.x-dark .pagehead,.x-dark select,.x-dark input,.x-dark textarea{background:#182236;color:var(--ink)}
+.x-dark h2,.x-dark h3,.x-dark .title b,.x-dark .pagehead h1,.x-dark .qtile b,.x-dark .stats b,.x-dark .scard b,.x-dark .list a,.x-dark .list .lt,.x-dark summary,.x-dark .tabs button,.x-dark .x-b,.x-dark .open:not(.solid),.x-dark .ext{color:#cfe0ff}
+.x-dark .ext{background:#1f2b44}
+.x-dark body.bg-page section.block>.wrap,.x-dark body.bg-page .lib,.x-dark body.bg-page #app>.wrap,.x-dark body.bg-page .pagehead{background:#111827ee}
+.x-dark .logo{background:#fff;border-radius:6px}

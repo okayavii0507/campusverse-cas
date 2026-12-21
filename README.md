@@ -28,6 +28,8 @@ question banks, practice sheets, lectures and important tips**. Only administrat
 
 - Music player: time bar, shuffle, loop all or one, and a full-screen view with the song list. It can be dragged anywhere on screen.
 
+- Student features: exam countdown, CGPA/attendance calculators, new this week, saved items, WhatsApp share, dark mode, study timer. Controlled in Admin → Student features.
+
 ## Admin workflow
 1. **Subjects → Create a subject** (name, code, branch, year, semester).
 2. Click **Open & upload** on the subject → **Upload to this subject** (notes, previous year paper, question bank,
