@@ -26,7 +26,7 @@ question banks, practice sheets, lectures and important tips**. Only administrat
 
 - Background music: up to **35 songs**, 25 MB each.
 
-- Music player: time bar, shuffle, loop all or one, and a full-screen view with the song list.
+- Music player: time bar, shuffle, loop all or one, and a full-screen view with the song list. It can be dragged anywhere on screen.
 
 ## Admin workflow
 1. **Subjects → Create a subject** (name, code, branch, year, semester).
