@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a5c"><title>CampusVerse CAS | Admin Console</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a5c"><link rel="icon" type="image/png" href="/favicon.png"><title>CampusVerse CAS | Admin Console</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,10 +28,10 @@
 #gate{position:fixed;inset:0;z-index:99;background:var(--navy2);display:flex;align-items:center;justify-content:center;padding:20px}#gate .box{background:#fff;padding:30px;width:min(420px,100%);border-top:4px solid var(--gold)}#gate h1{font:700 24px var(--serif);color:var(--navy);margin:0 0 6px}#gate label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 4px}#gate input{width:100%;padding:10px;border:1px solid #b8c3d8;border-radius:3px}#gate .btn{width:100%;margin-top:18px}#gMsg{color:var(--red);font-size:14px;margin-top:10px}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:fixed;left:-250px;width:240px;z-index:20;transition:.2s}.side.open{left:0}.burger{display:block}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.content{padding:20px 16px 60px}.top{padding:0 16px}}
 </style></head><body>
-<div id="gate"><div class="box"><div style="font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:700">CAMPUSVERSE CAS · ADMINISTRATORS ONLY</div><h1>Administrator sign in</h1><p style="color:var(--muted);margin:0">Only administrator accounts can upload or manage material.</p><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="username"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password"><button class="btn" id="aGo">Sign in</button><div id="gMsg"></div><div id="gDiag" style="margin-top:12px;padding:10px;background:#f2f5fa;border:1px solid #d8dfeb;font-size:13px;color:#33415a;word-break:break-all"></div><button class="btn alt" type="button" id="gTest" style="margin-top:10px">Test connection</button><p style="margin:14px 0 0"><a href="index.html">← Back to the public site</a></p></div></div>
+<div id="gate"><div class="box"><img src="/logo.png" alt="CampusVerse" style="display:block;height:84px;width:auto;margin:0 auto 14px"><div style="font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:700">CAMPUSVERSE CAS · ADMINISTRATORS ONLY</div><h1>Administrator sign in</h1><p style="color:var(--muted);margin:0">Only administrator accounts can upload or manage material.</p><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="username"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password"><button class="btn" id="aGo">Sign in</button><div id="gMsg"></div><div id="gDiag" style="margin-top:12px;padding:10px;background:#f2f5fa;border:1px solid #d8dfeb;font-size:13px;color:#33415a;word-break:break-all"></div><button class="btn alt" type="button" id="gTest" style="margin-top:10px">Test connection</button><p style="margin:14px 0 0"><a href="index.html">← Back to the public site</a></p></div></div>
 
 <div class="shell">
-<aside class="side" id="side"><div class="brand"><div class="crest">CV</div><div><b>CampusVerse</b><small>ADMIN CONSOLE</small></div></div>
+<aside class="side" id="side"><div class="brand"><div class="crest" style="background:#fff;border-radius:6px;border-bottom:0;width:46px;height:46px;padding:3px"><img src="/logo-mark.png" alt="" style="width:100%;height:100%;object-fit:contain"></div><div><b>Campus<span style="color:#3cc3dc">Verse</span></b><small>ADMIN CONSOLE</small></div></div>
 <nav id="nav"><button data-v="overview" class="on">Overview</button><button data-v="subjects">Subjects</button><button data-v="syllabus">Syllabus</button><button data-v="tips">Important tips</button><button data-v="library">All uploads</button><button data-v="notices">Notices</button><button data-v="music">Background music</button></nav>
 <div class="foot" id="foot"><a href="index.html">← Public site</a></div></aside>
 <div class="main"><div class="top"><button class="burger" id="burger">☰</button><div class="crumb">Admin / <b id="crumb">Overview</b></div></div><div class="content">
@@ -39,6 +39,7 @@
 <section class="view on" id="v-overview"><div class="h"><div><h1>Overview</h1><p>Create subjects, then upload notes, papers and syllabus into them.</p></div><div class="acts" style="margin:0"><button class="btn" data-go="subjects">＋ Create a subject</button><button class="btn alt" data-new="syllabus">＋ Upload syllabus</button></div></div>
 <div class="stats"><div class="stat"><b id="stSub">0</b><span>Subjects</span></div><div class="stat"><b id="stPub">0</b><span>Published files</span></div><div class="stat"><b id="stDraft">0</b><span>Drafts</span></div><div class="stat"><b id="stSyl">0</b><span>Syllabus files</span></div><div class="stat"><b id="stTip">0</b><span>Tips</span></div></div>
 <div class="card"><h3>How it works</h3><ol style="margin:0;padding-left:20px;line-height:1.9"><li><b>Subjects</b> → create a subject with its branch, year and semester.</li><li>Open the subject → <b>Upload to this subject</b> (notes, previous year papers, question banks, practice sheets, lectures).</li><li><b>Syllabus</b> → upload the first-year and second-year syllabus for each branch.</li><li><b>Important tips</b> → optional short guides; attach them to a subject or keep them general.</li></ol></div>
+<div class="card"><h3>Setup check</h3><p style="margin:0 0 10px;color:var(--muted)">Tests what the public website can really see: notices, music and downloads. Use it whenever something does not show up.</p><button class="btn alt" id="chkRun" type="button">Run setup check</button><div id="chkOut"></div></div>
 <div class="card"><h3>Latest uploads</h3><div class="tw"><table><thead><tr><th>Title</th><th>Type</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div></div></section>
 
 <section class="view" id="v-subjects"><div class="h"><div><h1>Subjects</h1><p>Every subject you create appears here. Open one to upload material into it.</p></div></div>
@@ -394,6 +395,34 @@ $('mForm').addEventListener('submit',async e=>{
  $('mSave').disabled=true;
  try{await persistMusic(mkState(tracks().map(x=>({...x})),{enabled:$('mOn').checked,volume:Number($('mVol').value)/100}));toast('Player settings saved. They are live on the public site.')}
  catch(err){toast('Not saved: '+err.message)}finally{$('mSave').disabled=false}
+});
+
+/* ---------- setup check ---------- */
+$('chkRun').addEventListener('click',async()=>{
+ const out=[];const row=(ok,t)=>out.push(`<li style="color:${ok?'var(--green)':'var(--red)'}"><b>${ok?'✔':'✘'}</b> <span style="color:var(--ink)">${esc(t)}</span></li>`);
+ const paint=()=>{$('chkOut').innerHTML='<ul style="list-style:none;padding:0;margin:12px 0 0;line-height:1.8">'+out.join('')+'</ul>'};
+ const H={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY};
+ const rest=async p=>{const r=await fetch(SUPABASE_URL+'/rest/v1/'+p,{headers:H});let j=null;try{j=await r.json()}catch(e){}return {ok:r.ok,status:r.status,j}};
+ $('chkRun').disabled=true;$('chkOut').innerHTML='<p style="color:var(--muted)">Checking…</p>';
+ try{
+  const live=notices.filter(n=>n.status==='published'&&(!n.expires_at||new Date(n.expires_at)>new Date()));
+  const n=await rest('announcements?select=id&status=eq.published&limit=200');
+  if(!n.ok)row(false,`The public site cannot read notices (HTTP ${n.status}: ${n.j?.message||'error'}). Run 010_final_setup.sql.`);
+  else row(n.j.length>=live.length,`Public site can see ${n.j.length} notice(s). Admin has ${live.length} live notice(s).`+(n.j.length<live.length?' Some are hidden from visitors. Run 010_final_setup.sql.':''));
+  const st=await rest('site_settings?select=key&limit=1');
+  row(st.ok,st.ok?'Public site can read the music settings.':`Music settings are not readable (HTTP ${st.status}: ${st.j?.message||'error'}). Run 010_final_setup.sql.`);
+  const tid=Date.now();
+  const a1=await supabase.storage.from('campus-media').upload(`bgm/_check-${tid}.mp3`,new Blob([new Uint8Array(64)],{type:'audio/mpeg'}),{contentType:'audio/mpeg'});
+  if(a1.error)row(false,'Song upload is blocked: '+a1.error.message+'. Run 010_final_setup.sql.');else{await supabase.storage.from('campus-media').remove([`bgm/_check-${tid}.mp3`]);row(true,'Song uploads are allowed.')}
+  const a2=await supabase.storage.from('campus-media').upload(`bgm/covers/_check-${tid}.png`,new Blob([new Uint8Array(64)],{type:'image/png'}),{contentType:'image/png'});
+  if(a2.error)row(false,'Album-cover upload is blocked: '+a2.error.message+'. Run 010_final_setup.sql.');else{await supabase.storage.from('campus-media').remove([`bgm/covers/_check-${tid}.png`]);row(true,'Album-cover uploads are allowed.')}
+  row(!!tracks().length&&!!bgm?.enabled,tracks().length?(bgm?.enabled?`Playlist is ON with ${tracks().length} song(s).`:`Playlist has ${tracks().length} song(s) but is switched OFF — tick “Play this playlist” and save.`):'No songs in the playlist yet.');
+  const f=res.find(x=>x.status==='published'&&x.storage_path);
+  if(!f)row(true,'Downloads: upload and publish a file to test them.');
+  else{const r=await fetch(`${SUPABASE_URL}/storage/v1/object/sign/campus-resources/${f.storage_path.split('/').map(encodeURIComponent).join('/')}`,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:60})});
+   row(r.ok,r.ok?`Visitors can download “${f.title}”.`:`Visitors cannot download “${f.title}” (HTTP ${r.status}). Run 010_final_setup.sql.`)}
+ }catch(e){row(false,'Check failed: '+(e.message||e))}
+ paint();$('chkRun').disabled=false;
 });
 
 /* ---------- notices ---------- */

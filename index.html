@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a5c"><meta name="author" content="Aviral Abhyuday">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a5c"><meta name="author" content="Aviral Abhyuday"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
 <title>CampusVerse CAS | Academic Resource Portal</title>
 <meta name="description" content="Syllabus, subject-wise notes, previous year papers, question banks and important tips for students of the Centre for Advanced Studies, Lucknow.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,7 @@
 .util{background:var(--navy2);color:#c9d4ea;font-size:13px}.util .wrap{display:flex;justify-content:space-between;align-items:center;height:34px}.util a{color:#e6ecf8;margin-left:20px}
 .masthead{background:#fff;border-bottom:1px solid var(--line)}.masthead .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
 .crest{width:54px;height:54px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 24px var(--serif);border-bottom:4px solid var(--gold);flex:0 0 54px}
+.logo-link{display:block;flex:0 0 auto;line-height:0}.logo{height:62px;width:auto;display:block}.n1{color:#1d2f60}.n2{color:#1aa0bd}.cas{color:#5d6b80;font:600 .52em var(--sans);letter-spacing:1.5px;margin-left:8px;vertical-align:.18em}
 .title b{display:block;font:700 26px/1.1 var(--serif);color:var(--navy)}.title span{font-size:13px;color:var(--muted);letter-spacing:.4px}
 .menu{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:3px;font-weight:600;color:var(--navy)}
 nav.main{background:var(--navy)}nav.main .wrap{display:flex}nav.main a{color:#fff;padding:13px 20px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;text-decoration:none}nav.main a:hover{background:#17397a}nav.main a.on{border-bottom-color:var(--gold);background:#17397a}
@@ -65,14 +66,14 @@ footer{background:var(--navy2);color:#b9c6e0;padding:36px 0 22px;margin-top:0;fo
 .sign{margin-top:26px;font:600 18px var(--serif);color:var(--navy)}.sign small{display:block;font:400 14px var(--sans);color:var(--muted)}
 @media(max-width:900px){.abt{grid-template-columns:1fr}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:36px}.quick{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}.lib{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:700px){.wrap{padding:0 16px}.util span:first-child{display:none}.util .wrap{justify-content:flex-end}.menu{display:block}nav.main{display:none}nav.main.open{display:block}nav.main .wrap{flex-direction:column;padding:0}.title b{font-size:21px}.title span{display:none}.crest{width:44px;height:44px;flex-basis:44px;font-size:20px}.quick{grid-template-columns:1fr}.scard{flex-wrap:wrap}.scard .code{flex-basis:100%}.rrow{flex-wrap:wrap}.racts{margin-left:60px}.list li{flex-direction:column;gap:2px}.lib{padding:20px 16px 40px}}
+@media(max-width:700px){.wrap{padding:0 16px}.util span:first-child{display:none}.util .wrap{justify-content:flex-end}.menu{display:block}nav.main{display:none}nav.main.open{display:block}nav.main .wrap{flex-direction:column;padding:0}.title b{font-size:21px}.title span{display:none}.logo{height:46px}.quick{grid-template-columns:1fr}.scard{flex-wrap:wrap}.scard .code{flex-basis:100%}.rrow{flex-wrap:wrap}.racts{margin-left:60px}.list li{flex-direction:column;gap:2px}.lib{padding:20px 16px 40px}}
 </style></head>
 <body>
 <div class="util"><div class="wrap"><span>Centre for Advanced Studies, Lucknow</span><span><a href="#about">About us</a><a href="#notices">Notices</a><a href="admin.html">Admin</a></span></div></div>
-<div class="masthead"><div class="wrap"><div class="crest" aria-hidden="true">CV</div><div class="title"><b>CampusVerse CAS</b><span>ACADEMIC RESOURCE PORTAL · SYLLABUS · NOTES · PAPERS</span></div><button class="menu" id="menuBtn" aria-label="Menu">☰ Menu</button></div></div>
+<div class="masthead"><div class="wrap"><a href="#home" class="logo-link" aria-label="CampusVerse home"><img class="logo" src="/logo-mark.png" alt="CampusVerse logo"></a><div class="title"><b><span class="n1">Campus</span><span class="n2">Verse</span><span class="cas">CAS</span></b><span>ACADEMIC RESOURCE PORTAL · SYLLABUS · NOTES · PAPERS</span></div><button class="menu" id="menuBtn" aria-label="Menu">☰ Menu</button></div></div>
 <nav class="main" id="mainNav"><div class="wrap"><a href="#home" data-p="home">Home</a><a href="#syllabus" data-p="syllabus">Syllabus</a><a href="#library" data-p="library">Library</a><a href="#tips" data-p="tips">Important tips</a><a href="#notices" data-p="notices">Notices</a></div></nav>
 <main id="app"></main>
-<footer><div class="wrap"><div><b>CampusVerse CAS</b>Study material for the students of the Centre for Advanced Studies, Lucknow.<br>Free to read and download. No account needed.</div><div><b>Explore</b><a href="#syllabus">Syllabus</a><a href="#library">Subject-wise library</a><a href="#tips">Important tips</a><a href="#notices">Notices</a><a href="#about">About us</a></div><div class="fine">© 2026 CampusVerse CAS · A student-run platform. Material is uploaded by the site administrators.<br><a href="#about" class="credit">Created by <b>Aviral Abhyuday and team</b></a></div></div></footer>
+<footer><div class="wrap"><div><b>Campus<span style="color:#3cc3dc">Verse</span> CAS</b>Study material for the students of the Centre for Advanced Studies, Lucknow.<br>Free to read and download. No account needed.</div><div><b>Explore</b><a href="#syllabus">Syllabus</a><a href="#library">Subject-wise library</a><a href="#tips">Important tips</a><a href="#notices">Notices</a><a href="#about">About us</a></div><div class="fine">© 2026 CampusVerse CAS · A student-run platform. Material is uploaded by the site administrators.<br><a href="#about" class="credit">Created by <b>Aviral Abhyuday and team</b></a></div></div></footer>
 
 <script type="module">
 import { supabase, isConfigured, configMessage, escapeHtml as esc } from './src/supabase-client.js';
@@ -192,7 +193,7 @@ function home(){
 function head(title,desc,crumb){return `<div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> › ${esc(crumb||title)}</div><h1>${esc(title)}</h1>${desc?`<p>${esc(desc)}</p>`:''}</div></div>${banner()}`}
 
 function about(){
- return head('About us','The story behind CampusVerse CAS.')+`<div class="wrap" style="padding:30px 24px 60px"><div class="about">
+ return head('About us','The story behind CampusVerse CAS.')+`<div class="wrap" style="padding:30px 24px 60px"><img src="/logo.png" alt="CampusVerse — Notes &amp; Study Sharing" style="display:block;width:min(300px,100%);height:auto;margin:0 0 22px"><div class="about">
  <h2>Why we built this</h2>
  <p>We were the <b>first batch of our college</b>. When we walked in, everything was new — and there were no seniors to ask. Our syllabus and curriculum were also very different from those of other colleges, so there was no ready-made guidance to follow.</p>
  <p>So we learned, we stumbled, and we learned again.</p>
