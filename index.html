@@ -76,7 +76,7 @@ const SHORT={'CSE':'CSE','CSE-AIML':'CSE (AI & ML)','MME':'Mechanical & Mechatro
 const TYPE={notes:'Notes',pyq:'Previous year papers',question_bank:'Question banks',practice_sheet:'Practice sheets',random_exercise:'Random exercises',lecture:'Lectures',syllabus:'Syllabus',tips:'Important tips'};
 const ONE={notes:'Notes',pyq:'Previous year paper',question_bank:'Question bank',practice_sheet:'Practice sheet',random_exercise:'Random exercise',lecture:'Lecture',syllabus:'Syllabus',tips:'Tip'};
 const STUDY=['notes','pyq','question_bank','practice_sheet','random_exercise','lecture'];
-const S={bgm:null,branches:[],subjects:[],res:[],notices:[],error:'',lib:{type:'',branch:'',year:'',sem:'',q:''},syl:{branch:'',year:''},tipBranch:''};
+const S={noticeError:'',bgm:null,branches:[],subjects:[],res:[],notices:[],error:'',lib:{type:'',branch:'',year:'',sem:'',q:''},syl:{branch:'',year:''},tipBranch:''};
 const fmt=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
 const subj=id=>S.subjects.find(x=>x.id===id);
 const bname=id=>{const b=S.branches.find(x=>x.id===id);return b?(SHORT[b.code]||b.name):''};
@@ -88,14 +88,25 @@ const YEARS=[[1,'1st year'],[2,'2nd year'],[3,'3rd year'],[4,'4th year']];
 const SEMS=[1,2,3,4,5,6,7,8].map(n=>[n,'Semester '+n]);
 
 /* ---------- data ---------- */
+async function loadNotices(){
+ S.noticeError='';
+ try{
+  let r=await supabase.from('announcements').select('id,title,body,category,attachment_url,published_at,created_at,expires_at,audience').eq('status','published').limit(100);
+  if(r.error)r=await supabase.from('announcements').select('*').eq('status','published').limit(100); // safer retry
+  if(r.error){S.noticeError=r.error.message||String(r.error);return []}
+  const now=Date.now();
+  return (r.data||[])
+   .filter(a=>(!a.audience||a.audience==='Everyone')&&(!a.expires_at||new Date(a.expires_at).getTime()>now))
+   .sort((x,y)=>new Date(y.published_at||y.created_at||0)-new Date(x.published_at||x.created_at||0));
+ }catch(e){S.noticeError=e.message||String(e);return []}
+}
 async function load(){
  if(!isConfigured){S.error=configMessage();return;}
  try{
-  const [b,s,r,n,m]=await Promise.all([
+  const [b,s,r,m]=await Promise.all([
    supabase.from('branches').select('id,code,name').order('name'),
    supabase.from('subjects').select('id,branch_id,year_of_study,semester,code,name,branches(id,code,name)').order('name'),
    supabase.from('resources').select('id,title,resource_type,storage_path,external_url,description,year_of_study,semester,created_at,branch_id,subject_id,branches(id,code,name)').eq('status','published').order('created_at',{ascending:false}),
-   supabase.from('announcements').select('id,title,body,category,attachment_url,published_at,expires_at,audience').eq('status','published').order('published_at',{ascending:false}).limit(30),
    supabase.from('site_settings').select('value').eq('key','bgm').maybeSingle()
   ]);
   S.bgm=m?.data?.value||null;
@@ -103,7 +114,7 @@ async function load(){
   S.subjects=s.data||[];S.res=r.data||[];
   const map=new Map();(b.data||[]).forEach(x=>map.set(x.id,x));S.subjects.forEach(x=>x.branches&&map.set(x.branches.id,x.branches));S.res.forEach(x=>x.branches&&map.set(x.branches.id,x.branches));
   S.branches=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
-  const now=Date.now();S.notices=(n.data||[]).filter(a=>a.audience==='Everyone'&&(!a.expires_at||new Date(a.expires_at).getTime()>now));
+  S.notices=await loadNotices();
  }catch(e){S.error='Could not load the library: '+(e.message||e);}
 }
 
@@ -236,7 +247,7 @@ function attachment(a){
  return `<div class="att"><span class="ext">LINK</span><div><b>Attached link</b></div><div class="racts"><a class="open solid" href="${esc(u)}" target="_blank" rel="noopener">Open ↗</a></div></div>`;
 }
 function notices(){
- return head('Notices','Announcements from the administrators.')+`<div class="wrap" style="padding:26px 24px 60px">${S.notices.length?S.notices.map(a=>`<article class="notice"><h3>${esc(a.title)}</h3><time>${fmt(a.published_at)} · ${esc(a.category)}</time><p>${esc(a.body)}</p>${attachment(a)}</article>`).join(''):'<div class="empty">No notices right now.</div>'}</div>`;
+ return head('Notices','Announcements from the administrators.')+`<div class="wrap" style="padding:26px 24px 60px">${S.noticeError?`<div class="warn">Notices could not be loaded: ${esc(S.noticeError)}<br><small>Administrator: run migration 011 in Supabase → SQL Editor.</small></div>`:''}${S.notices.length?S.notices.map(a=>`<article class="notice"><h3>${esc(a.title)}</h3><time>${fmt(a.published_at)} · ${esc(a.category)}</time><p>${esc(a.body)}</p>${attachment(a)}</article>`).join(''):'<div class="empty">No notices right now.</div>'}</div>`;
 }
 
 /* ---------- router ---------- */
