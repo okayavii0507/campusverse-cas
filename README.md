@@ -21,7 +21,10 @@ question banks, practice sheets, lectures and important tips**. Only administrat
   - Admin → Overview → **Run setup check** tells you exactly what the public site can and cannot see.
 
 ## What changed in v16
+- Background music: up to **40 songs** (25 MB each).
 - Admin → **Home background**: upload a picture, choose where it shows, set how faded it is, or remove it.
+
+- Background music: up to **35 songs**, 25 MB each.
 
 ## Admin workflow
 1. **Subjects → Create a subject** (name, code, branch, year, semester).

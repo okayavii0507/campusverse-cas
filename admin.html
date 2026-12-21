@@ -68,8 +68,8 @@
 <div class="f full" id="eUrlWrap"><label>…or a link instead of a file</label><input id="eUrl" type="url" placeholder="https://…"><small>Use either a file or a link, not both.</small></div>
 </div><div class="acts"><button class="btn" type="button" id="ePublish">Publish</button><button class="btn alt" type="submit" id="eDraft">Save as draft</button></div></form></div></section>
 
-<section class="view" id="v-music"><div class="h"><div><h1>Background music</h1><p>Upload up to 10 songs. They play one after another on the public website and start again from the first song after the last one.</p></div></div>
-<div class="card"><h3>Playlist <span id="mCount" style="font:400 14px var(--sans);color:var(--muted)"></span></h3><div id="mList"></div>
+<section class="view" id="v-music"><div class="h"><div><h1>Background music</h1><p>Upload up to 35 songs. They play one after another on the public website and start again from the first song after the last one.</p></div></div>
+<div class="card"><h3>Playlist <span id="mCount" style="font:400 14px var(--sans);color:var(--muted)"></span></h3><div id="mList" style="max-height:560px;overflow-y:auto"></div>
 <div class="f full" style="margin-top:14px"><label>Add songs (MP3, M4A, WAV or OGG · max 25 MB each · select several files at once)</label><input id="mFile" type="file" accept="audio/*" multiple><small>The album cover, title and artist are read automatically from each song file. If a song has no cover inside it, the site tries to look one up online; you can also pick your own with the “Cover” button. Only use music you have the right to play publicly.</small></div>
 <div class="acts"><button class="btn" type="button" id="mAdd">Upload selected songs</button></div><div id="mProg" style="margin-top:10px;font-size:14px;color:var(--muted)"></div></div>
 <div class="card"><h3>Player settings</h3><form id="mForm"><div class="grid">
@@ -313,7 +313,7 @@ async function rowAction(btn){
 }
 
 /* ---------- background music (playlist) ---------- */
-const MB='campus-media',MAXSONGS=10,MAXBYTES=25*1024*1024;
+const MB='campus-media',MAXSONGS=35,MAXBYTES=25*1024*1024;
 const NOTE_SVG="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#17397a"/><path d="M26 44V20l20-5v24" fill="none" stroke="#d99a1b" stroke-width="3.5" stroke-linejoin="round"/><circle cx="21" cy="44" r="5.5" fill="#d99a1b"/><circle cx="41" cy="39" r="5.5" fill="#d99a1b"/></svg>');
 const MIME={mp3:'audio/mpeg',m4a:'audio/mp4',mp4:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg',oga:'audio/ogg',flac:'audio/flac',webm:'audio/webm'};
 const extOf=n=>(n.split('.').pop()||'').toLowerCase();
@@ -365,15 +365,15 @@ $('mAdd').addEventListener('click',async()=>{
    made.push(t.path);t.url=supabase.storage.from(MB).getPublicUrl(t.path).data.publicUrl;
    if(meta.cover){try{const c=await uploadCover(meta.cover,meta.cover.type);t.cover_path=c.path;t.cover_url=c.url;made.push(c.path)}catch(e){}}
    if(!t.cover_url){$('mProg').textContent=`Song ${k+1} of ${files.length}: looking for the album cover online…`;const l=await lookupArtwork(t.title,t.artist);if(l){t.cover_url=l.cover_url;if(!meta.title&&l.title)t.title=l.title;if(!t.artist&&l.artist)t.artist=l.artist;if(!t.album&&l.album)t.album=l.album}}
-   added.push(t);
+   await persistMusic(mkState([...tracks(),t],{enabled:cur.length?(bgm?.enabled??false):true}));
+   added.push(t);made.length=0;$('mAdd').disabled=true;
   }
-  await persistMusic(mkState([...cur,...added],{enabled:cur.length?(bgm?.enabled??false):true}));
   $('mFile').value='';$('mProg').textContent='';
   const noCover=added.filter(t=>!t.cover_url).length;
   toast(`${added.length} song${added.length===1?'':'s'} added.`+(noCover?` ${noCover} had no cover art — use the “Cover” button to add one.`:'')+(cur.length?'':' Music is switched on for the public site.'));
  }catch(err){
   if(made.length)await supabase.storage.from(MB).remove(made);
-  $('mProg').textContent='';toast('Nothing was saved. '+err.message);
+  $('mProg').textContent='';$('mFile').value='';toast((added.length?`${added.length} song(s) were saved, then it stopped. `:'Nothing was saved. ')+err.message);
  }finally{$('mAdd').disabled=tracks().length>=MAXSONGS}
 });
 $('mList').addEventListener('change',async e=>{
