@@ -65,6 +65,12 @@ details.tip{border:1px solid var(--line);border-left:4px solid var(--gold);backg
 .mp.full .list{display:block;border-top:1px solid #ffffff33}.mp.full .list button{display:block;width:100%;text-align:left;font-size:14px;padding:10px 8px;border-bottom:1px solid #ffffff1a}.mp.full .list button.on{color:#f0b63a;font-weight:700}
 .mp:not(.full){cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
 @media(max-width:700px){.mp{left:10px;bottom:10px}}
+.mp .vrow{display:flex;align-items:center;gap:8px;flex-basis:100%;font-size:12px;color:#c9d4ea}.mp .vrow input{flex:1;min-width:0}.mp.min .vrow{display:none}.mp.full .cl{display:none}.mp .cl{font-size:20px}
+.mctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 6px}.mvol{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy)}.mvol input{width:150px}
+.mnow{color:var(--muted);margin:0 0 16px;min-height:22px}.mnote{background:#fff7e0;border:1px solid #ecd28a;color:#6a4b00;padding:11px 15px;margin:0 0 16px}
+.mcv{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border-radius:3px;background:#17397a}.mrow.on{background:#eef3ff}.mrow.on b{color:var(--blue)}
+#cvNow{position:fixed;top:14px;right:14px;z-index:1100;display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;border-left:4px solid var(--gold);padding:9px 14px 9px 9px;max-width:min(92vw,340px);box-shadow:0 8px 24px #0005;transform:translateX(120%);opacity:0;transition:.3s;pointer-events:none}#cvNow.show{transform:none;opacity:1}
+#cvNow img{width:46px;height:46px;object-fit:cover;border-radius:3px;background:#17397a;flex:0 0 46px}#cvNow small{display:block;color:#f0b63a;font-size:11px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}#cvNow b{display:block;font-size:15px;line-height:1.25}#cvNow span{display:block;font-size:12px;color:#c9d4ea}
 footer{background:var(--navy2);color:#b9c6e0;padding:36px 0 22px;margin-top:0;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}footer b{color:#fff;font:700 18px var(--serif);display:block;margin-bottom:6px}footer a{color:#dbe5fa;display:block;margin:4px 0}footer .fine{width:100%;border-top:1px solid #ffffff22;padding-top:14px;font-size:13px;color:#93a3c4}
 .credit{display:inline-block!important;margin:6px 0 0!important;color:#dbe5fa!important;text-decoration:none;border-bottom:1px dashed #f0c568;padding-bottom:1px}.credit b{display:inline!important;font:700 14px var(--sans)!important;color:#f0c568!important;margin:0!important}.credit:hover{border-bottom-style:solid;text-decoration:none}.credit:hover b{color:#fff!important}
 .about{max-width:780px}.about h2{font:700 24px var(--serif);color:var(--navy);margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold);display:inline-block}.about h2:first-child{margin-top:0}.about p{font-size:17px;line-height:1.75;margin:0 0 14px}
@@ -87,7 +93,7 @@ body.bg-page::before{content:"";position:fixed;inset:0;z-index:-1;background:lin
 <body>
 <div class="util"><div class="wrap"><span>Centre for Advanced Studies, Lucknow</span><span><a href="#about">About us</a><a href="#notices">Notices</a><a href="admin.html">Admin</a></span></div></div>
 <div class="masthead"><div class="wrap"><a href="#home" class="logo-link" aria-label="CampusVerse home"><img class="logo" src="data:image/png;base64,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" alt="CampusVerse logo"></a><div class="title"><b><span class="n1">Campus</span><span class="n2">Verse</span><span class="cas">CAS</span></b><span>ACADEMIC RESOURCE PORTAL · SYLLABUS · NOTES · PAPERS</span></div><button class="menu" id="menuBtn" aria-label="Menu">☰ Menu</button></div></div>
-<nav class="main" id="mainNav"><div class="wrap"><a href="#home" data-p="home">Home</a><a href="#syllabus" data-p="syllabus">Syllabus</a><a href="#library" data-p="library">Library</a><a href="#tips" data-p="tips">Important tips</a><a href="#notices" data-p="notices">Notices</a></div></nav>
+<nav class="main" id="mainNav"><div class="wrap"><a href="#home" data-p="home">Home</a><a href="#syllabus" data-p="syllabus">Syllabus</a><a href="#library" data-p="library">Library</a><a href="#tips" data-p="tips">Important tips</a><a href="#notices" data-p="notices">Notices</a><a href="#music" data-p="music" id="navMusic" style="display:none">Music</a></div></nav>
 <main id="app"></main>
 <footer><div class="wrap"><div><b>Campus<span style="color:#3cc3dc">Verse</span> CAS</b>Study material for the students of the Centre for Advanced Studies, Lucknow.<br>Free to read and download. No account needed.</div><div><b>Explore</b><a href="#syllabus">Syllabus</a><a href="#library">Subject-wise library</a><a href="#tips">Important tips</a><a href="#notices">Notices</a><a href="#about">About us</a></div><div class="fine">© 2026 CampusVerse CAS · A student-run platform. Material is uploaded by the site administrators.<br><a href="#about" class="credit">Created by <b>Aviral Abhyuday and team</b></a></div></div></footer>
 
@@ -307,17 +313,20 @@ function applyBackground(page){
 /* ---------- router ---------- */
 function route(){
  const [page,arg]=(location.hash.slice(1)||'home').split('/');
- const views={home,library,syllabus,tips,notices,about};
+ const views={home,library,syllabus,tips,notices,music,about};
  $('app').innerHTML=page==='subject'?subjectPage(arg):(views[page]||home)();
  document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.dataset.p===(page==='subject'?'library':(views[page]?page:'home'))));
  applyBackground(page==='subject'||views[page]?page:'home');
  $('mainNav').classList.remove('open');
  if(page==='library')libOut();
+ updateMusicNav();paintMusicPage();
  window.scrollTo(0,0);
 }
 function go(page,patch){if(page==='library'){S.lib={type:'',branch:'',year:'',sem:'',q:'',...patch};}if(location.hash==='#'+page)route();else location.hash='#'+page;}
 
 document.addEventListener('click',e=>{
+ const mp=e.target.closest('[data-mplay]');if(mp){e.preventDefault();const k=mp.dataset.mplay;if(window.cvMusic){if(k==='all')window.cvMusic.play(0);else window.cvMusic.toggle(+k)}return;}
+ const ms=e.target.closest('[data-mstop]');if(ms){e.preventDefault();if(window.cvMusic)window.cvMusic.stop();return;}
  const dl=e.target.closest('[data-dl]');if(dl){e.preventDefault();openResource(dl.dataset.dl,'download');return;}
  const o=e.target.closest('[data-open]');if(o){e.preventDefault();openResource(o.dataset.open,'view');return;}
  const pv=e.target.closest('[data-pdfprev]');if(pv){e.preventDefault();const box=pv.closest('.att');let f=box.querySelector('iframe');if(f){f.remove();pv.textContent='Preview'}else{f=document.createElement('iframe');f.className='pdfframe';f.src=pv.dataset.pdfprev;f.title='PDF preview';box.appendChild(f);box.classList.add('pdfprev');pv.textContent='Hide preview'}return;}
@@ -341,11 +350,38 @@ function tracksOf(c){
  if(Array.isArray(c.tracks))return c.tracks.filter(t=>t&&t.url);
  return c.url?[{title:c.title||'Background music',url:c.url}]:[]; // older single-song setting
 }
+
+/* ---------- Music section ---------- */
+const musicAvailable=()=>!!(S.bgm&&S.bgm.enabled&&tracksOf(S.bgm).length&&controls().music!==false);
+function updateMusicNav(){const n=$('navMusic');if(n)n.style.display=musicAvailable()?'':'none'}
+function music(){
+ if(!musicAvailable())return head('Music','')+'<div class="wrap" style="padding:26px 24px 60px"><div class="empty">Music is not available right now.</div></div>';
+ const t=tracksOf(S.bgm);
+ return head('Music',`Songs change every month. This month\u2019s top ${t.length} song${t.length===1?'':'s'}.`)+`<div class="wrap" style="padding:26px 24px 90px">${S.bgm.note?`<p class="mnote">${esc(S.bgm.note)}</p>`:''}
+ <div class="mctl"><button class="open solid" data-mplay="all">\u25B6 Play all</button><button class="open" data-mstop id="mStop">\u25A0 Stop music</button><label class="mvol">\uD83D\uDD0A Volume <input type="range" id="mVolS" min="0" max="100" aria-label="Volume"></label></div>
+ <p class="mnow" id="mNow" aria-live="polite"></p>
+ <div id="mList">${t.map((x,k)=>`<div class="rrow mrow" data-mrow="${k}"><img class="mcv" alt="" src="${esc(x.cover_url||NOTE_SVG)}"><div><b>${k+1}. ${esc(x.title||'Untitled')}</b><small>${esc([x.artist,x.album].filter(Boolean).join(' \u00B7 '))}</small></div><div class="racts"><button class="open solid" data-mplay="${k}">\u25B6 Play</button></div></div>`).join('')}</div></div>`;
+}
+function paintMusicPage(){
+ const m=window.cvMusic,list=document.getElementById('mList');if(!m||!list)return;const st=m.state(),t=tracksOf(S.bgm);
+ list.querySelectorAll('.mrow').forEach(r=>{const k=+r.dataset.mrow,cur=st.active&&st.index===k;r.classList.toggle('on',cur);r.querySelector('[data-mplay]').textContent=cur&&st.playing?'\u23F8 Pause':'\u25B6 Play'});
+ const cur=t[st.index];$('mNow').textContent=st.active&&cur?`${st.playing?'Now playing':'Paused'}: ${cur.title||'Untitled'}${cur.artist?' \u2014 '+cur.artist:''}`:'Nothing is playing. Press Play all or choose a song.';
+ $('mStop').disabled=!st.active;const v=$('mVolS');if(v&&document.activeElement!==v)v.value=Math.round(m.volume()*100);
+}
+window.addEventListener('cv-music',paintMusicPage);
+window.addEventListener('cv-controls',()=>{updateMusicNav();if(location.hash.startsWith('#music'))route()});
+function nowPlaying(t){
+ if(!t)return;let n=document.getElementById('cvNow');
+ if(!n){n=document.createElement('div');n.id='cvNow';n.setAttribute('role','status');document.body.appendChild(n)}
+ n.innerHTML=`<img alt="" src="${esc(t.cover_url||NOTE_SVG)}"><div><small>\u266A Now playing</small><b>${esc(t.title||'Untitled')}</b>${t.artist?`<span>${esc(t.artist)}</span>`:''}</div>`;
+ n.querySelector('img').onerror=function(){this.onerror=null;this.src=NOTE_SVG};
+ n.classList.add('show');clearTimeout(nowPlaying.t);nowPlaying.t=setTimeout(()=>n.classList.remove('show'),4500);
+}
 function initMusic(){
  const c=S.bgm;const tracks=tracksOf(c);if(!c||!c.enabled||!tracks.length||controls().music===false||document.getElementById('bgmBox'))return;
- let muted=false;try{muted=localStorage.getItem('cv-bgm-muted')==='1'}catch(e){}
+ let muted=false;
  let min=false;try{min=localStorage.getItem('cv-bgm-min')==='1'}catch(e){}
- let i=0,fails=0;
+ let i=0,fails=0,started=false,dismissed=false,silent=false,lastNow='';
  const lazy=controls().music_lazy!==false; // light mode: songs are fetched only when the visitor starts the music
  const a=new Audio();a.preload=lazy?'none':'auto';a.volume=Math.min(1,Math.max(0,Number(c.volume)||0.3));
  const box=document.createElement('div');box.className='mp'+(min?' min':'');box.id='bgmBox';
@@ -394,7 +430,7 @@ function initMusic(){
   [...q('.list').children].forEach((b,n)=>b.classList.toggle('on',n===k));
   if('mediaSession' in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title||'',artist:t.artist||'CampusVerse CAS',album:t.album||'',artwork:t.cover_url?[{src:t.cover_url,sizes:'512x512'}]:[]})}catch(e){}}
  }
- function load(k,autoplay){i=(k+tracks.length)%tracks.length;a.src=tracks[i].url;show(i);q('.bar').value=0;q('.cur').textContent=q('.dur').textContent='0:00';if(autoplay)a.play().then(paint).catch(paint);else paint()}
+ function load(k,autoplay){silent=false;i=(k+tracks.length)%tracks.length;a.src=tracks[i].url;show(i);q('.bar').value=0;q('.cur').textContent=q('.dur').textContent='0:00';if(autoplay)a.play().then(paint).catch(paint);else paint()}
  const start=()=>a.play().then(paint).catch(paint);
  a.addEventListener('play',paint);a.addEventListener('pause',paint);
  a.addEventListener('playing',()=>{fails=0});
@@ -407,7 +443,7 @@ function initMusic(){
  q('.ex').onclick=()=>expand(!box.classList.contains('full'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('full'))expand(false)});
  let killed=false,logged='';
- a.addEventListener('error',()=>{if(killed)return;if(++fails<tracks.length)load(step(1),true);else paint()}); // skip a broken file, stop only if all fail
+ a.addEventListener('error',()=>{if(killed||silent)return;if(++fails<tracks.length)load(step(1),true);else paint()}); // skip a broken file, stop only if all fail
  q('.pp').onclick=()=>{if(a.paused){try{localStorage.removeItem('cv-bgm-muted')}catch(e){}start()}else{a.pause();try{localStorage.setItem('cv-bgm-muted','1')}catch(e){}}};
  q('.nx').onclick=()=>load(step(1),!a.paused||!muted);
  q('.pv').onclick=()=>load(a.currentTime>4?i:step(-1),!a.paused||!muted);
@@ -415,11 +451,29 @@ function initMusic(){
  if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>start());navigator.mediaSession.setActionHandler('pause',()=>a.pause());navigator.mediaSession.setActionHandler('nexttrack',()=>load(step(1),true));navigator.mediaSession.setActionHandler('previoustrack',()=>load(step(-1),true))}catch(e){}}
  makeOrder();modes();load(0,false);place();
  window.addEventListener('cv-controls',()=>{ // music switch changed from the admin panel while this page is open
-  if(controls().music===false){killed=true;if(box.classList.contains('full'))expand(false);a.pause();a.removeAttribute('src');a.load();box.style.display='none'}
-  else if(killed){killed=false;box.style.display='';load(i,false);place()}
+  if(controls().music===false){killed=true;if(box.classList.contains('full'))expand(false);started=false;a.pause();a.removeAttribute('src');a.load();vis();emit()}
+  else if(killed){killed=false;load(i,false);vis();emit()}
  });
- a.addEventListener('playing',()=>{const t=tracks[i];if(t&&t.path&&logged!==a.src){logged=a.src;logTraffic('music',t.path)}});
- if(!muted){if(!lazy)start();const first=e=>{document.removeEventListener('pointerdown',first);document.removeEventListener('keydown',first);if(e.target.closest&&e.target.closest('#bgmBox'))return;if(a.paused)start()};document.addEventListener('pointerdown',first);document.addEventListener('keydown',first)}
+ a.addEventListener('playing',()=>{const t=tracks[i];if(t&&t.path&&logged!==a.src){logged=a.src;logTraffic('music',t.path)}if(lastNow!==a.src){lastNow=a.src;nowPlaying(t)}emit()});
+ ['play','pause','ended'].forEach(ev=>a.addEventListener(ev,emit));
+ // The player stays hidden until someone starts music from the Music page; it is hidden again on the Music page itself.
+ const curPage=()=>location.hash.slice(1).split('/')[0]||'home';
+ function emit(){window.dispatchEvent(new CustomEvent('cv-music'))}
+ function vis(){const on=started&&!dismissed&&!killed&&curPage()!=='music';box.style.display=on?'':'none';if(on)place()}
+ const cl=document.createElement('button');cl.className='cl';cl.textContent='\u00D7';cl.title=cl.ariaLabel='Hide player (the music keeps playing)';q('.top').appendChild(cl);cl.onclick=()=>{dismissed=true;vis()};
+ try{const sv=parseFloat(get('cv-bgm-vol'));if(sv>=0&&sv<=1)a.volume=sv}catch(e){}
+ const vr=document.createElement('div');vr.className='vrow';vr.innerHTML='<span aria-hidden="true">\uD83D\uDD0A</span><input class="vol" type="range" min="0" max="100" aria-label="Volume">';q('.seek').after(vr);q('.vol').value=Math.round(a.volume*100);
+ const setVol=v=>{v=Math.min(1,Math.max(0,v));a.volume=v;put('cv-bgm-vol',String(v));document.querySelectorAll('.vol,#mVolS').forEach(x=>{if(document.activeElement!==x)x.value=Math.round(v*100)})};
+ document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('.vol,#mVolS'))setVol(e.target.value/100)});
+ window.addEventListener('hashchange',vis);
+ const api={
+  play(k){dismissed=false;started=true;if(k===i&&a.src&&!silent){if(a.paused)start()}else{load(k,true);if(shuffle)makeOrder()}vis();emit()},
+  toggle(k){if(started&&i===k&&!a.paused&&a.src)a.pause();else api.play(k)},
+  stop(){silent=true;a.pause();a.removeAttribute('src');a.load();started=false;dismissed=false;lastNow='';vis();emit()},
+  volume:()=>a.volume,setVolume:setVol,
+  state:()=>({index:i,active:started&&!killed,playing:started&&!a.paused&&!!a.src})
+ };
+ window.cvMusic=api;vis();
 }
 load().then(async()=>{await initControls(supabase);route();initMusic();window.addEventListener('cv-controls',initMusic);initExtras({S,esc,supabase,fmt})});
 </script>

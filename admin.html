@@ -76,15 +76,16 @@
 <div class="f full" id="eUrlWrap"><label>…or a link instead of a file</label><input id="eUrl" type="url" placeholder="https://…"><small>Use either a file or a link, not both.</small></div>
 </div><div class="acts"><button class="btn" type="button" id="ePublish">Publish</button><button class="btn alt" type="submit" id="eDraft">Save as draft</button></div></form></div></section>
 
-<section class="view" id="v-music"><div class="h"><div><h1>Background music</h1><p>Upload up to 35 songs. They play one after another on the public website and start again from the first song after the last one.</p></div></div>
+<section class="view" id="v-music"><div class="h"><div><h1>Background music</h1><p>Upload up to 35 songs. They appear in the <b>Music</b> section of the public website, where students press Play. Change them every month.</p></div></div>
 <div class="card"><h3>Playlist <span id="mCount" style="font:400 14px var(--sans);color:var(--muted)"></span></h3><div id="mList" style="max-height:560px;overflow-y:auto"></div>
 <div class="f full" style="margin-top:14px"><label>Add songs (MP3, M4A, WAV or OGG · max 25 MB each · select several files at once)</label><input id="mFile" type="file" accept="audio/*" multiple><small>The album cover, title and artist are read automatically from each song file. If a song has no cover inside it, the site tries to look one up online; you can also pick your own with the “Cover” button. Only use music you have the right to play publicly.</small></div>
 <div class="acts"><button class="btn" type="button" id="mAdd">Upload selected songs</button></div><div id="mProg" style="margin-top:10px;font-size:14px;color:var(--muted)"></div></div>
 <div class="card"><h3>Player settings</h3><form id="mForm"><div class="grid">
-<div class="f full"><label>Volume: <b id="mVolOut">30</b>%</label><input id="mVol" type="range" min="0" max="100" value="30"><small>Background music works best at 15–40%.</small></div>
-<div class="f full"><label style="display:flex;gap:8px;align-items:center"><input id="mOn" type="checkbox" style="width:auto"> Play this playlist on the public website</label></div>
+<div class="f full"><label>Volume: <b id="mVolOut">30</b>%</label><input id="mVol" type="range" min="0" max="100" value="30"><small>The starting volume. Visitors can change their own volume on the website.</small></div>
+<div class="f full"><label style="display:flex;gap:8px;align-items:center"><input id="mOn" type="checkbox" style="width:auto"> Show the Music section on the public website</label></div>
+<div class="f full"><label for="mNote">Message on the Music page (optional)</label><textarea id="mNote" maxlength="300" style="min-height:70px" placeholder="e.g. New month, new songs! Tell us which songs you want next month."></textarea><small>The page already says “Songs change every month. This month’s top N songs.” Anything you write here appears below it.</small></div>
 </div><div class="acts"><button class="btn" id="mSave" type="submit">Save player settings</button></div></form></div>
-<div class="note">Browsers do not allow sound to start by itself. On the public site the music starts after the visitor's first click or tap. The small player at the bottom-left shows the album cover and song name, with play / pause, previous, next and minimise buttons.</div></section>
+<div class="note">Nothing plays by itself. Students open <b>Music</b> in the top menu and press Play. While music plays, a small player (with a × to hide it and a volume slider) follows them to other pages; they stop the music from the Music page. A &ldquo;Now playing&rdquo; note appears whenever a new song starts.</div></section>
 
 <section class="view" id="v-background"><div class="h"><div><h1>Home background</h1><p>Upload a picture to show behind the public website.</p></div></div>
 <div class="card"><h3>Background image</h3><form id="bgForm"><div class="grid">
@@ -354,7 +355,7 @@ const mAud=new Audio();let mPlaying=null;
 mAud.addEventListener('ended',()=>{mPlaying=null;renderMusic()});
 function renderMusic(){
  const t=tracks();
- $('mVol').value=Math.round((bgm?.volume??0.3)*100);$('mVolOut').textContent=$('mVol').value;$('mOn').checked=!!bgm?.enabled;
+ $('mVol').value=Math.round((bgm?.volume??0.3)*100);$('mVolOut').textContent=$('mVol').value;$('mOn').checked=!!bgm?.enabled;$('mNote').value=bgm?.note||'';
  $('mCount').textContent=`(${t.length} of ${MAXSONGS} songs)`;
  $('mList').innerHTML=t.length?t.map((x,i)=>`<div class="trk" data-i="${i}"><span class="n">${i+1}</span><img src="${esc(x.cover_url||NOTE_SVG)}" alt="Cover" onerror="this.onerror=null;this.src='${NOTE_SVG}'"><div class="ti"><input data-f="title" value="${esc(x.title||'')}" placeholder="Song title"><input data-f="artist" value="${esc(x.artist||'')}" placeholder="Artist"><small>${esc(x.album||'')}</small></div><div class="acts2"><button type="button" class="mini" data-m="play">${mPlaying===x.url?'⏸ Stop':'▶ Preview'}</button><button type="button" class="mini" data-m="up"${i===0?' disabled':''}>↑</button><button type="button" class="mini" data-m="down"${i===t.length-1?' disabled':''}>↓</button><button type="button" class="mini" data-m="cover">Cover</button><button type="button" class="mini red" data-m="del">Remove</button></div></div>`).join(''):'<div class="empty" style="padding:14px">No songs yet. Choose one or more audio files below.</div>';
  $('mAdd').disabled=t.length>=MAXSONGS;
@@ -367,7 +368,7 @@ async function persistMusic(next,removePaths=[]){
  const rm=removePaths.filter(Boolean);if(rm.length)await supabase.storage.from(MB).remove(rm);
  renderMusic();
 }
-const mkState=(list,over={})=>({enabled:bgm?.enabled??false,volume:bgm?.volume??0.3,...over,tracks:list});
+const mkState=(list,over={})=>({enabled:bgm?.enabled??false,volume:bgm?.volume??0.3,note:bgm?.note||'',...over,tracks:list});
 async function uploadCover(blob,type){
  const ext=type==='image/png'?'png':type==='image/webp'?'webp':'jpg';
  const path=`bgm/covers/${Date.now()}-${rid()}.${ext}`;
@@ -432,7 +433,7 @@ $('mForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if($('mOn').checked&&!tracks().length){toast('Upload at least one song first.');return}
  $('mSave').disabled=true;
- try{await persistMusic(mkState(tracks().map(x=>({...x})),{enabled:$('mOn').checked,volume:Number($('mVol').value)/100}));toast('Player settings saved. They are live on the public site.')}
+ try{await persistMusic(mkState(tracks().map(x=>({...x})),{enabled:$('mOn').checked,volume:Number($('mVol').value)/100,note:$('mNote').value.trim()}));toast('Player settings saved. They are live on the public site.')}
  catch(err){toast('Not saved: '+err.message)}finally{$('mSave').disabled=false}
 });
 
@@ -576,7 +577,7 @@ const GBYTES=1024**3,MBYTES=1024**2;
 const fmtB=n=>{n=Number(n)||0;return n>=GBYTES?(n/GBYTES).toFixed(2)+' GB':n>=MBYTES?(n/MBYTES).toFixed(1)+' MB':n>=1024?Math.round(n/1024)+' KB':n+' B'};
 const SWITCHES=[
  ['downloads','Downloads and file viewing','Students can open and download notes, papers and syllabus. Turn this off during a surge: Supabase itself stops handing out file links, so it works even on pages that are already open. You can still open files from this admin panel.'],
- ['music','Background music','Stops the music player for visitors (within a minute on pages that are already open) and no songs are loaded.'],
+ ['music','Background music','Hides the Music section and stops the player for visitors (within a minute on pages that are already open). No songs are loaded.'],
  ['share','WhatsApp sharing','Hides the WhatsApp share buttons on the public site.']];
 (()=>{try{const ref=new URL(SUPABASE_URL).host.split('.')[0];$('trDash').href='https://supabase.com/dashboard/project/'+encodeURIComponent(ref)}catch(e){}})();
 

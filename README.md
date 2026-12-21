@@ -1,6 +1,6 @@
-# CampusVerse CAS — Academic Resource Portal (v20.1)
+# CampusVerse CAS — Academic Resource Portal (v20.2)
 
-v20.1 = v20 + **Admin → Traffic & controls** (see the end of this file). Nothing else was changed.
+v20.2 = v20 + **Admin → Traffic & controls** + a public **Music** section (see the end of this file).
 
 A focused study-material website for the Centre for Advanced Studies, Lucknow.
 Public, no sign-up: students browse and download **syllabus, subject-wise notes, previous year papers,
@@ -62,3 +62,9 @@ Admin → **Traffic & controls** gives you:
 - **Auto-protect** (optional): turns Downloads off by itself if too many files are opened within 10 minutes.
 - **Music light mode** (on by default): songs are fetched only when a visitor starts the music, instead of on every page load.
 Bandwidth is an estimate from what the site serves; Supabase's usage page is the billing truth. Notice attachments, songs and the home background sit in public storage, so those are hidden by the site when paused rather than blocked by the database.
+
+## v20.2 — Music section
+- New **Music** link in the top menu (shown only when the playlist is switched on and has songs). Nothing plays by itself.
+- The Music page lists the songs ("Songs change every month. This month's top N songs."), with Play all, Stop music and a volume slider. Admin → Background music has an optional message box for this page.
+- While music plays, a small player follows visitors to other pages (never on the home page before they start music). It has a × to hide it (music keeps playing), and a volume slider. They stop the music from the Music page.
+- A "Now playing" note appears at the top right whenever a new song starts.
